@@ -100,12 +100,6 @@ const config = {
                 banner: 'unmaintained',
                 className: '3.11.5',
               },
-              "3.10": {
-                label: '3.10',
-                path: '3.10',
-                banner: 'unmaintained',
-                className: '3.10.5',
-              },
             },
           },
           googleTagManager: {
