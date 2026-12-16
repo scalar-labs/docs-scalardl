@@ -98,7 +98,7 @@ const config = {
                 label: '3.11',
                 path: '3.11',
                 banner: 'unmaintained',
-                className: '3.11.5',
+                className: '3.11.4',
               },
             },
           },
