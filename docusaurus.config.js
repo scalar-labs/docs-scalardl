@@ -98,7 +98,7 @@ const config = {
                 label: '3.11',
                 path: '3.11',
                 banner: 'unmaintained',
-                className: '3.11.5',
+                className: '3.11.4',
               },
             },
           },
@@ -123,6 +123,9 @@ const config = {
   ],
 
   customFields: {
+    // Javadoc links to artifacts whose names start with this prefix get their `<X.Y.Z>` placeholder filled in from `className`. Use only lowercase letters, numbers, and hyphens, because the prefix is matched as part of a regular expression.
+    javadocArtifactPrefix: 'scalardl',
+
     // These pre-written queries are used in the Google AI Mode feature. Update these queries as needed when new features are added or when you want to highlight specific features in the Google AI Mode. For more information, see /src/components/GoogleAIModeSearch/index.js.
     prewrittenQueries: [
       'What is ScalarDL and how does it work?',
