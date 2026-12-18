@@ -1,0 +1,15 @@
+import CodeBlock from '@theme/CodeBlock';
+
+<CodeBlock language="console">
+{`kubectl get pod -n <KUBERNETES_NAMESPACE${props.namespaceSuffix}>`}
+</CodeBlock>
+
+For example, you can see `Running` in the `STATUS` column and `1/1` in the `READY` column as follows:
+
+<CodeBlock language="console">
+{`$ kubectl get pod -n <KUBERNETES_NAMESPACE${props.namespaceSuffix}>
+NAME                                      READY   STATUS    RESTARTS   AGE
+${props.podName}-5586f58bb5-8mxj6   1/1     Running   0          22s
+${props.podName}-5586f58bb5-d2wmd   1/1     Running   0          22s
+${props.podName}-5586f58bb5-ffnmp   1/1     Running   0          22s`}
+</CodeBlock>

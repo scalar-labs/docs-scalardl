@@ -1,0 +1,165 @@
+---
+tags:
+  - Community
+  - Enterprise
+displayed_sidebar: docsEnglish
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import EksOssNoneLedgerOnly from './components/deploy-scalardl/eks/_eks-oss-none-ledger-only.mdx';
+import EksCommercialPaygLedgerOnly from './components/deploy-scalardl/eks/_eks-commercial-payg-ledger-only.mdx';
+import EksCommercialPaygLedgerAndAuditor from './components/deploy-scalardl/eks/_eks-commercial-payg-ledger-and-auditor.mdx';
+import EksCommercialByolLedgerOnly from './components/deploy-scalardl/eks/_eks-commercial-byol-ledger-only.mdx';
+import EksCommercialByolLedgerAndAuditor from './components/deploy-scalardl/eks/_eks-commercial-byol-ledger-and-auditor.mdx';
+import AksOssNoneLedgerOnly from './components/deploy-scalardl/aks/_aks-oss-none-ledger-only.mdx';
+import AksCommercialByolLedgerOnly from './components/deploy-scalardl/aks/_aks-commercial-byol-ledger-only.mdx';
+import AksCommercialByolLedgerAndAuditor from './components/deploy-scalardl/aks/_aks-commercial-byol-ledger-and-auditor.mdx';
+import MinikubeOssNoneLedgerOnly from './components/deploy-scalardl/minikube/_minikube-oss-none-ledger-only.mdx';
+import MinikubeCommercialByolLedgerOnly from './components/deploy-scalardl/minikube/_minikube-commercial-byol-ledger-only.mdx';
+import MinikubeCommercialByolLedgerAndAuditor from './components/deploy-scalardl/minikube/_minikube-commercial-byol-ledger-and-auditor.mdx';
+
+# Deploy ScalarDL
+
+This guide helps you configure and deploy ScalarDL across different platforms by providing a comprehensive overview of supported deployment options. You can choose from various combinations of platforms, license types, pricing models, and deployment types for the approach that fits your environment and requirements.
+
+## Choose a deployment mode
+
+ScalarDL supports the following platform, license, pricing model, and deployment types:
+
+1. Platform
+   - Amazon Elastic Kubernetes Service (EKS)
+   - Azure Kubernetes Service (AKS)
+   - minikube for development purposes only
+   - Other platforms
+1. License
+   - OSS (Apache License, Version 2.0)
+   - Commercial license
+1. Pricing model
+   - Pay as you go (PAYG)
+   - Bring your own license (BYOL)
+1. Deployment type
+   - ScalarDL Ledger only
+   - ScalarDL Ledger and ScalarDL Auditor
+
+Before proceeding, decide your preferred combination of platform, license, pricing model, and deployment types.
+
+<details>
+<summary>Matrix of supported combinations</summary>
+
+| Platform       | License            | Pricing model | Deployment type                      |
+|--------------- |--------------------|---------------|--------------------------------------|
+| EKS            | OSS                | -             | ScalarDL Ledger only                 |
+|                | Commercial license | PAYG          | ScalarDL Ledger only                 |
+|                |                    |               | ScalarDL Ledger and ScalarDL Auditor |
+|                |                    | BYOL          | ScalarDL Ledger only                 |
+|                |                    |               | ScalarDL Ledger and ScalarDL Auditor |
+| AKS            | OSS                | -             | ScalarDL Ledger only                 |
+|                | Commercial license | BYOL          | ScalarDL Ledger only                 |
+|                |                    |               | ScalarDL Ledger and ScalarDL Auditor |
+| Minikube       | OSS                | -             | ScalarDL Ledger only                 |
+|                | Commercial license | BYOL          | ScalarDL Ledger only                 |
+|                |                    |               | ScalarDL Ledger and ScalarDL Auditor |
+| Other platform | [Contact us](https://www.scalar-labs.com/contact) | [Contact us](https://www.scalar-labs.com/contact) | [Contact us](https://www.scalar-labs.com/contact) |
+
+</details>
+
+Select the tabs below based on the matrix of supported combinations for how you want to deploy ScalarDL:
+
+<Tabs groupId="platform" queryString>
+  <TabItem value="eks" label="EKS" default>
+    <Tabs groupId="license" queryString>
+      <TabItem value="oss" label="OSS (Apache License, Version 2.0)" default>
+        <Tabs groupId="deployment-type" queryString>
+          <TabItem value="ledger-only" label="ScalarDL Ledger only" default>
+            <EksOssNoneLedgerOnly />
+          </TabItem>
+        </Tabs>
+      </TabItem>
+      <TabItem value="commercial" label="Commercial license">
+        <Tabs groupId="pricing-model" queryString>
+          <TabItem value="payg" label="PAYG" default>
+            <Tabs groupId="deployment-type" queryString>
+              <TabItem value="ledger-only" label="ScalarDL Ledger only" default>
+                <EksCommercialPaygLedgerOnly />
+              </TabItem>
+              <TabItem value="ledger-and-auditor" label="ScalarDL Ledger and ScalarDL Auditor">
+                <EksCommercialPaygLedgerAndAuditor />
+              </TabItem>
+            </Tabs>
+          </TabItem>
+          <TabItem value="byol" label="BYOL">
+            <Tabs groupId="deployment-type" queryString>
+              <TabItem value="ledger-only" label="ScalarDL Ledger only" default>
+                <EksCommercialByolLedgerOnly />
+              </TabItem>
+              <TabItem value="ledger-and-auditor" label="ScalarDL Ledger and ScalarDL Auditor">
+                <EksCommercialByolLedgerAndAuditor />
+              </TabItem>
+            </Tabs>
+          </TabItem>
+        </Tabs>
+      </TabItem>
+    </Tabs>
+  </TabItem>
+  <TabItem value="aks" label="AKS">
+    <Tabs groupId="license" queryString>
+      <TabItem value="oss" label="OSS (Apache License, Version 2.0)" default>
+        <Tabs groupId="deployment-type" queryString>
+          <TabItem value="ledger-only" label="ScalarDL Ledger only" default>
+            <AksOssNoneLedgerOnly />
+          </TabItem>
+        </Tabs>
+      </TabItem>
+      <TabItem value="commercial" label="Commercial license">
+        <Tabs groupId="pricing-model" queryString>
+          <TabItem value="byol" label="BYOL" default>
+            <Tabs groupId="deployment-type" queryString>
+              <TabItem value="ledger-only" label="ScalarDL Ledger only" default>
+                <AksCommercialByolLedgerOnly />
+              </TabItem>
+              <TabItem value="ledger-and-auditor" label="ScalarDL Ledger and ScalarDL Auditor">
+                <AksCommercialByolLedgerAndAuditor />
+              </TabItem>
+            </Tabs>
+          </TabItem>
+        </Tabs>
+      </TabItem>
+    </Tabs>
+  </TabItem>
+  <TabItem value="minikube" label="minikube">
+
+:::note
+
+minikube is intended for development and testing purposes only. Do not use minikube in production environments.
+
+:::
+
+    <Tabs groupId="license" queryString>
+      <TabItem value="oss" label="OSS (Apache License, Version 2.0)" default>
+        <Tabs groupId="deployment-type" queryString>
+          <TabItem value="ledger-only" label="ScalarDL Ledger only" default>
+            <MinikubeOssNoneLedgerOnly />
+          </TabItem>
+        </Tabs>
+      </TabItem>
+      <TabItem value="commercial" label="Commercial license">
+        <Tabs groupId="pricing-model" queryString>
+          <TabItem value="byol" label="BYOL" default>
+            <Tabs groupId="deployment-type" queryString>
+              <TabItem value="ledger-only" label="ScalarDL Ledger only" default>
+                <MinikubeCommercialByolLedgerOnly />
+              </TabItem>
+              <TabItem value="ledger-and-auditor" label="ScalarDL Ledger and ScalarDL Auditor">
+                <MinikubeCommercialByolLedgerAndAuditor />
+              </TabItem>
+            </Tabs>
+          </TabItem>
+        </Tabs>
+      </TabItem>
+    </Tabs>
+  </TabItem>
+  <TabItem value="other" label="Other platform">
+    If you want to use other platforms, please [contact us](https://www.scalar-labs.com/contact).
+  </TabItem>
+</Tabs>

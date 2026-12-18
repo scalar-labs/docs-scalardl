@@ -1,0 +1,27 @@
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import CodeBlock from '@theme/CodeBlock';
+
+<Tabs groupId="auth-method" queryString>
+  <TabItem value="hmac" label="HMAC" default>
+    <CodeBlock language="yaml">
+{`ledger:
+  ledgerProperties: |
+    scalar.dl.ledger.authentication.method=hmac${props.auditorEnabled ? `\n    ${props.auditorEnabled}` : ''}
+    scalar.dl.ledger.authentication.hmac.cipher_key=\$\{env:SCALAR_DL_LEDGER_HMAC_CIPHER_KEY\}`}
+    </CodeBlock>
+  </TabItem>
+  <TabItem value="digital-signature" label="Digital signature">
+    <CodeBlock language="yaml">
+{`ledger:
+  ledgerProperties: |
+    scalar.dl.ledger.authentication.method=digital-signature${props.auditorEnabled ? `\n    ${props.auditorEnabled}` : ''}`}
+    </CodeBlock>
+  </TabItem>
+</Tabs>
+
+:::note
+
+In a later step, you will need to create a Kubernetes secret and set the configuration `ledger.secretName`.
+
+:::

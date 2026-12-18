@@ -1,0 +1,125 @@
+import Prerequisites from '../common/_prerequisites.mdx';
+import DeployMinikube from './_deploy-minikube.mdx';
+import DecideAuthenticationMethodForLedgerWithAuditor from '../common/_decide-authentication-method-for-ledger-with-auditor.mdx';
+import CreateKubernetesNamespace from '../common/_create-kubernetes-namespace.mdx';
+import DeployDatabaseForMinikube from './_deploy-databases-for-minikube.mdx';
+import CreateCustomValuesOfByolLedgerWithAuditorForMinikube from './_create-custom-values-of-byol-ledger-with-auditor-for-minikube.mdx';
+import CreateCustomValuesOfByolAuditorForMinikube from './_create-custom-values-of-byol-auditor-for-minikube.mdx';
+import CreateSecretForLedgerWithAuditor from '../common/_create-secret-ledger-with-auditor.mdx';
+import CreateCustomValuesOfSchemaLoaderForMinikube from './_create-custom-values-of-schema-loader-for-minikube.mdx';
+import HelmCommandUsage from '../common/_scalardl-ledger-helm-command-usage.mdx';
+import ExposeLedgerServiceForMinikube from './_expose-ledger-service-for-minikube.mdx';
+import ExposeAuditorServiceForMinikube from './_expose-auditor-service-for-minikube.mdx';
+import CheckYourDeployment from '../common/_check-your-deployment.mdx';
+import DeployYourApplicationAndSetUpScalarDlLedgerWithAuditor from '../common/_deploy-your-application-and-set-up-scalardl-ledger-with-auditor.mdx';
+import OptionalSetupExampleByUsingCliToolsForLedgerWithAuditor from '../common/_optional-setup-example-by-using-cli-tools-for-ledger-with-auditor.mdx';
+
+<h2>Deploy ScalarDL Ledger and ScalarDL Auditor on minikube with a commercial license in a BYOL plan for development and testing purposes</h2>
+
+This section describes how to deploy ScalarDL Ledger and ScalarDL Auditor on minikube for development and testing purposes.
+
+<h2>Common steps</h2>
+
+The following steps are common to both ScalarDL Ledger and ScalarDL Auditor.
+
+<h3>Prerequisites</h3>
+
+<Prerequisites />
+
+<h3>Deploy a Kubernetes cluster</h3>
+
+<DeployMinikube />
+
+<h3>Decide an authentication method</h3>
+
+<DecideAuthenticationMethodForLedgerWithAuditor />
+
+<h2>Deploy ScalarDL Ledger</h2>
+
+The following steps are specific to ScalarDL Ledger.
+
+<h3>Create a Kubernetes namespace for ScalarDL Ledger</h3>
+
+<CreateKubernetesNamespace productName="ScalarDL Ledger" namespaceSuffix="_FOR_LEDGER" />
+
+<h3>Deploy a backend database for ScalarDL Ledger</h3>
+
+<DeployDatabaseForMinikube productName="ScalarDL Ledger" postgresqlReleaseName="scalardl-ledger" namespaceSuffix="_FOR_LEDGER" />
+
+<h3>Create a custom values file for ScalarDL Ledger</h3>
+
+<CreateCustomValuesOfByolLedgerWithAuditorForMinikube valuesFileName="scalardl-ledger" imageSuffix="-byol" />
+
+<h3>Create a custom values file for Schema Loader to create ScalarDL Ledger schemas</h3>
+
+<CreateCustomValuesOfSchemaLoaderForMinikube valuesFileName="scalardl-ledger" productName="ScalarDL Ledger" schemaType="ledger" postgresqlReleaseName="scalardl-ledger" />
+
+<h3>Create a secret for ScalarDL Ledger</h3>
+
+<CreateSecretForLedgerWithAuditor productName="ScalarDL Ledger" secretPrefix="scalardl-ledger" envKeyComponent="LEDGER" namespaceSuffix="_FOR_LEDGER" />
+
+<h3>Deploy ScalarDL Ledger by using a Helm Chart</h3>
+
+<HelmCommandUsage productName="ScalarDL Ledger" helmChartName="scalardl" valuesFileName="scalardl-ledger" schemaType="ledger" namespaceSuffix="_FOR_LEDGER" />
+
+<h2>Deploy ScalarDL Auditor</h2>
+
+The following steps are specific to ScalarDL Auditor.
+
+<h3>Create a Kubernetes namespace for ScalarDL Auditor</h3>
+
+<CreateKubernetesNamespace productName="ScalarDL Auditor" namespaceSuffix="_FOR_AUDITOR" />
+
+<h3>Deploy a backend database for ScalarDL Auditor</h3>
+
+<DeployDatabaseForMinikube productName="ScalarDL Auditor" postgresqlReleaseName="scalardl-auditor" namespaceSuffix="_FOR_AUDITOR" />
+
+<h3>Create a custom values file for ScalarDL Auditor</h3>
+
+<CreateCustomValuesOfByolAuditorForMinikube valuesFileName="scalardl-auditor" imageSuffix="-byol" />
+
+<h3>Create a custom values file for Schema Loader to create ScalarDL Auditor schemas</h3>
+
+<CreateCustomValuesOfSchemaLoaderForMinikube valuesFileName="scalardl-auditor" productName="ScalarDL Auditor" schemaType="auditor" postgresqlReleaseName="scalardl-auditor" />
+
+<h3>Create a secret for ScalarDL Auditor</h3>
+
+<CreateSecretForLedgerWithAuditor productName="ScalarDL Auditor" secretPrefix="scalardl-auditor" envKeyComponent="AUDITOR" namespaceSuffix="_FOR_AUDITOR" />
+
+<h3>Deploy ScalarDL Auditor by using a Helm Chart</h3>
+
+<HelmCommandUsage productName="ScalarDL Auditor" helmChartName="scalardl-audit" valuesFileName="scalardl-auditor" schemaType="auditor" namespaceSuffix="_FOR_AUDITOR" />
+
+<h2>Confirmation and client steps</h2>
+
+The following steps are for confirming your ScalarDL Ledger and ScalarDL Auditor deployments and for running your client application.
+
+<h3>Expose services of ScalarDL Ledger and ScalarDL Auditor</h3>
+
+1. Expose ScalarDL Ledger.
+
+    <ExposeLedgerServiceForMinikube />
+
+1. Expose ScalarDL Auditor.
+
+    <ExposeAuditorServiceForMinikube />
+
+<h3>Check your deployment</h3>
+
+1. Check the ScalarDL Ledger deployment.
+
+    <CheckYourDeployment productName="ScalarDL Ledger" valuesKey="ledger" podName="scalardl-ledger-ledger" serviceName="scalardl-ledger" namespaceSuffix="_FOR_LEDGER" portFirstDigit="5" />
+
+1. Check the ScalarDL Auditor deployment.
+
+    <CheckYourDeployment productName="ScalarDL Auditor" valuesKey="auditor" podName="scalardl-auditor-auditor" serviceName="scalardl-auditor" namespaceSuffix="_FOR_AUDITOR" portFirstDigit="4" />
+
+<h3>Deploy your application and set up ScalarDL</h3>
+
+<DeployYourApplicationAndSetUpScalarDlLedgerWithAuditor externalIp="127.0.0.1" />
+
+The deployment is complete, and you can now run your application. The following step is just an example, but it might help you understand the ScalarDL client application and CLI tools. Refer to it if needed.
+
+<h3>(Optional) Setup example by using CLI tools</h3>
+
+<OptionalSetupExampleByUsingCliToolsForLedgerWithAuditor />

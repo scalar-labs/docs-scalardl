@@ -1,0 +1,35 @@
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import AuthenticationMethodHmacForLedger from './_authentication-method-hmac-for-ledger.mdx';
+import AuthenticationMethodHmacForAuditor from './_authentication-method-hmac-for-auditor.mdx';
+import AuthenticationMethodHmacForLedgerAndAuditor from './_authentication-method-hmac-for-ledger-and-auditor.mdx';
+import AuthenticationMethodHmacForClient from './_authentication-method-hmac-for-client.mdx';
+import AuthenticationMethodDigitalSignatureForLedger from './_authentication-method-digital-signature-for-ledger.mdx';
+import AuthenticationMethodDigitalSignatureForAuditor from './_authentication-method-digital-signature-for-auditor.mdx';
+import AuthenticationMethodDigitalSignatureForClient from './_authentication-method-digital-signature-for-client.mdx';
+
+ScalarDL has two types of authentication methods. You need to decide which authentication method you will use. For details of the authentication method, see the [ScalarDL Authentication Guide](./authentication).
+
+Based on which authentication method you use, you need to prepare the credentials as follows:
+
+<Tabs groupId="auth-method" queryString>
+  <TabItem value="hmac" label="HMAC" default>
+    If you use HMAC as the authentication method, you will need to prepare cipher keys for ScalarDL Ledger and ScalarDL Auditor, a shared secret key between ScalarDL Ledger and ScalarDL Auditor, and a secret key for the client.
+
+    <AuthenticationMethodHmacForLedger />
+    <AuthenticationMethodHmacForAuditor />
+    <AuthenticationMethodHmacForLedgerAndAuditor />
+    <AuthenticationMethodHmacForClient />
+
+    Please prepare the above cipher keys and secret keys. You will use them in a later step.
+  </TabItem>
+  <TabItem value="digital-signature" label="Digital signature">
+    If you use a digital signature as the authentication method, you will need to prepare paired private keys and certificates for ScalarDL Ledger, ScalarDL Auditor, and the client. For details, for example, about supported formats and requirements, see [How to Get a Certificate](./ca/caclient-getting-started).
+
+    <AuthenticationMethodDigitalSignatureForLedger />
+    <AuthenticationMethodDigitalSignatureForAuditor />
+    <AuthenticationMethodDigitalSignatureForClient />
+
+    Please prepare the paired private keys and certificates mentioned above. You will use them in a later step.
+  </TabItem>
+</Tabs>

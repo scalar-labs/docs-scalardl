@@ -1,0 +1,61 @@
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import CodeBlock from '@theme/CodeBlock';
+
+<Tabs groupId="auth-method" queryString>
+  <TabItem value="hmac" label="HMAC" default>
+    <CodeBlock language="yaml">
+{`ledger:
+  image:
+    repository: "ghcr.io/scalar-labs/scalardl-ledger-byol"
+  ledgerProperties: |
+    scalar.db.storage=jdbc
+    scalar.db.contact_points=jdbc:postgresql://postgresql-scalardl-ledger:5432/postgres
+    scalar.db.username=\$\{env:SCALAR_DB_POSTGRES_USERNAME\}
+    scalar.db.password=\$\{env:SCALAR_DB_POSTGRES_PASSWORD\}
+    scalar.dl.ledger.auditor.enabled=true
+    scalar.dl.ledger.proof.enabled=true
+    scalar.dl.ledger.authentication.method=hmac
+    scalar.dl.ledger.authentication.hmac.cipher_key=\$\{env:SCALAR_DL_LEDGER_HMAC_CIPHER_KEY\}
+    scalar.dl.ledger.servers.authentication.hmac.secret_key=\$\{env:SCALAR_DL_SERVERS_AUTHENTICATION_HMAC_SECRET_KEY\}
+    scalar.dl.licensing.license_key=<YOUR_LICENSE_KEY>
+    scalar.dl.licensing.license_check_cert_pem=<LICENSE_CHECK_CERT_PEM>
+  service:
+    type: "LoadBalancer"
+  secretName: "scalardl-ledger-credentials"
+envoy:
+  enabled: false`}
+    </CodeBlock>
+  </TabItem>
+  <TabItem value="digital-signature" label="Digital signature">
+    <CodeBlock language="yaml">
+{`ledger:
+  image:
+    repository: "ghcr.io/scalar-labs/scalardl-ledger-byol"
+  ledgerProperties: |
+    scalar.db.storage=jdbc
+    scalar.db.contact_points=jdbc:postgresql://postgresql-scalardl-ledger:5432/postgres
+    scalar.db.username=\$\{env:SCALAR_DB_POSTGRES_USERNAME\}
+    scalar.db.password=\$\{env:SCALAR_DB_POSTGRES_PASSWORD\}
+    scalar.dl.ledger.auditor.enabled=true
+    scalar.dl.ledger.proof.enabled=true
+    scalar.dl.ledger.proof.private_key_path=/keys/scalardl-ledger-private-key-file
+    scalar.dl.ledger.authentication.method=digital-signature
+    scalar.dl.licensing.license_key=<YOUR_LICENSE_KEY>
+    scalar.dl.licensing.license_check_cert_pem=<LICENSE_CHECK_CERT_PEM>
+  extraVolumes:
+    - name: "scalardl-ledger-private-key-secret-volume"
+      secret:
+        secretName: "scalardl-ledger-private-key-secret"
+  extraVolumeMounts:
+    - name: "scalardl-ledger-private-key-secret-volume"
+      mountPath: "/keys"
+      readOnly: true
+  service:
+    type: "LoadBalancer"
+  secretName: "scalardl-ledger-credentials"
+envoy:
+  enabled: false`}
+    </CodeBlock>
+  </TabItem>
+</Tabs>

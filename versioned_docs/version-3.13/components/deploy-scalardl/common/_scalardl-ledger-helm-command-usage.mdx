@@ -1,0 +1,12 @@
+import HelmCommandUsagePrerequisites from './_helm-command-usage-prerequisites.mdx';
+import HelmCommandUsageDeployUpgradeUninstall from './_helm-command-usage-deploy-upgrade-uninstall.mdx';
+
+Deploy, upgrade, or uninstall the {props.productName} deployment by using the `helm` command with your custom values file <code>{props.valuesFileName}.yaml</code> that you created in **Create a custom values file**.
+
+<h4>Prerequisites</h4>
+
+<HelmCommandUsagePrerequisites productName={props.productName} helmChartName={props.helmChartName} />
+
+<h4>Deploy, upgrade, or uninstall</h4>
+
+<HelmCommandUsageDeployUpgradeUninstall productName={props.productName} helmChartName={props.helmChartName} valuesFileName={props.valuesFileName} schemaType={props.schemaType} namespaceSuffix={props.namespaceSuffix} />
