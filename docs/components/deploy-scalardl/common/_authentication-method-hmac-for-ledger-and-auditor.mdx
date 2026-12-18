@@ -1,0 +1,21 @@
+- For both ScalarDL Ledger and ScalarDL Auditor, you need to prepare a **secret key**. The secret key should be an unpredictable, lengthy value—for example, a random string like `d2861a6250d78c5fdfb0405e59205cb4`.
+
+    :::important
+
+    You must set the same value for both ScalarDL Ledger and ScalarDL Auditor.
+
+    :::
+
+    You will set this secret key to the following property for both ScalarDL Ledger and ScalarDL Auditor in later steps.
+
+    - ScalarDL Ledger
+
+        ```properties
+        scalar.dl.ledger.servers.authentication.hmac.secret_key
+        ```
+
+    - ScalarDL Auditor
+
+        ```properties
+        scalar.dl.auditor.servers.authentication.hmac.secret_key
+        ```

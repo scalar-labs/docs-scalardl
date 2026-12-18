@@ -1,0 +1,88 @@
+import CreateExamplePropertiesForLedgerWithAuditor from './_create-example-properties-for-ledger-with-auditor.mdx';
+import CreateSecretForExamplePod from './_create-secret-for-example-pod.mdx';
+import CreateManifestForExamplePod from './_create-manifest-for-example-pod.mdx';
+import RunContractsAndFunctionsByUsingCliTools from './_run-contracts-and-functions-by-using-cli-tools-for-ledger-with-auditor.mdx';
+
+This step is optional, but you can see the concrete example commands to run the ScalarDL applications by using the CLI tools that are deployed as a client pod in the same Kubernetes cluster that ScalarDL is deployed in.
+
+1. Create a Kubernetes namespace to deploy a client pod in, replacing the contents in the angle brackets as described.
+
+    ```console
+    kubectl create ns <KUBERNETES_NAMESPACE_FOR_CLIENT>
+    ```
+
+1. Create an example client properties file.
+
+    <CreateExamplePropertiesForLedgerWithAuditor />
+
+1. Create a secret resource for an example client pod.
+
+    <CreateSecretForExamplePod ledgerWithAuditor="true" />
+
+1. Create a manifest file for an example client pod.
+
+    <CreateManifestForExamplePod ledgerWithAuditor="true" />
+
+1. Replace `<SCALARDL_CLIENT_SDK_VERSION>` in the `scalardl-example.yaml` file with the actual ScalarDL version in `X.Y.Z` format by using your preferred editor.
+
+    ```text
+    Before : "<SCALARDL_CLIENT_SDK_VERSION>"
+    After  : "X.Y.Z"
+    ```
+
+    :::note
+
+    - You need to set the version of the ScalarDL Java Client SDK that is compatible with the version of ScalarDL you deployed in the previous step. You can see the compatibility matrix at [ScalarDL compatibility with client SDKs](./compatibility/#scalardl-compatibility-with-client-sdks).
+    - You can check the deployed ScalarDL version under the `APP VERSION` column that you referenced in the previous step **Deploy ScalarDL Ledger by using a Helm Chart**.
+    - For example, the replaced configuration in the `scalardl-example.yaml` file as follows:
+
+        ```yaml
+        spec:
+          containers:
+            - name: scalardl-example
+              env:
+                - name: SCALARDL_CLIENT_SDK_VERSION
+                  value: "3.13.0"
+        ```
+
+    :::
+
+1. Deploy an example pod by specifying the manifest file `scalardl-example.yaml` that you created in the previous step, replacing the contents in the angle brackets as described.
+
+    ```console
+    kubectl apply -f /path/to/scalardl-example.yaml -n <KUBERNETES_NAMESPACE_FOR_CLIENT>
+    ```
+
+1. Wait for the example pod to run, replacing the contents in the angle brackets as described.
+
+    ```console
+    kubectl wait --timeout=180s --for=condition=Ready pod/scalardl-example -n <KUBERNETES_NAMESPACE_FOR_CLIENT>
+    ```
+
+1. Run a shell in the example pod, replacing the contents in the angle brackets as described.
+
+    ```console
+    kubectl exec -it scalardl-example -n <KUBERNETES_NAMESPACE_FOR_CLIENT> -- bash
+    ```
+
+1. Install the necessary tools.
+
+    ```console
+    apt update && apt install -y curl unzip
+    ```
+
+1. Run contracts and functions by using the CLI tools.
+
+    <RunContractsAndFunctionsByUsingCliTools />
+
+1. Exit the shell after your test ends.
+
+    ```console
+    exit
+    ```
+
+1. If you don't need to run additional commands from inside the example pod, you can delete it. Be sure to replace the contents in the angle brackets as described before running the command.
+
+    ```console
+    kubectl delete -f /path/to/scalardl-example.yaml -n <KUBERNETES_NAMESPACE_FOR_CLIENT>
+    ```

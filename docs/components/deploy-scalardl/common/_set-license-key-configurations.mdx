@@ -1,0 +1,10 @@
+import CodeBlock from '@theme/CodeBlock';
+
+Set the license key configurations to `scalar.dl.licensing.license_key` and `scalar.dl.licensing.license_check_cert_pem`. You can see the concrete value of `<LICENSE_CHECK_CERT_PEM>` in [How to Configure a License Key](./scalar-licensing).
+
+<CodeBlock language="yaml">
+{`${props.valuesKey}:
+  ${props.valuesKey}Properties: |
+    scalar.dl.licensing.license_key=<YOUR_LICENSE_KEY>
+    scalar.dl.licensing.license_check_cert_pem=<LICENSE_CHECK_CERT_PEM>`}
+</CodeBlock>

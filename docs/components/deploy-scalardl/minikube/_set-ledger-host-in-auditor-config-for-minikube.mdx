@@ -1,0 +1,21 @@
+ScalarDL Auditor must be able to access ScalarDL Ledger. You need to set a hostname or IP address of ScalarDL Ledger in the ScalarDL Auditor configuration.
+
+```yaml
+auditor:
+  auditorProperties: |
+    scalar.dl.auditor.ledger.host=<LEDGER_ENDPOINT_SERVICE_NAME>.<KUBERNETES_NAMESPACE_FOR_LEDGER>.svc.cluster.local
+```
+
+:::note
+
+You can see the concrete value of `<LEDGER_ENDPOINT_SERVICE_NAME>` by using the `kubectl get svc` command. You need to set the service name with the suffix `-endpoint` to `scalar.dl.auditor.ledger.host`.
+
+```console
+$ kubectl get svc -n <KUBERNETES_NAMESPACE_FOR_LEDGER>
+NAME                            TYPE           CLUSTER-IP      EXTERNAL-IP   PORT(S)                           AGE
+scalardl-ledger-endpoint        LoadBalancer   10.103.60.141   <pending>     50051:32358/TCP,50052:31914/TCP   21m
+scalardl-ledger-headless        ClusterIP      None            <none>        50051/TCP,50053/TCP,50052/TCP     21m
+scalardl-ledger-metrics         ClusterIP      10.96.143.192   <none>        8080/TCP                          21m
+```
+
+:::

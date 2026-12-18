@@ -1,0 +1,76 @@
+import Prerequisites from '../common/_prerequisites.mdx';
+import DeployMinikube from './_deploy-minikube.mdx';
+import CreateKubernetesNamespace from '../common/_create-kubernetes-namespace.mdx';
+import DeployDatabaseForMinikube from './_deploy-databases-for-minikube.mdx';
+import CreatePairOfPrivateKeyAndCertificateForAssetProof from '../common/_create-pair-of-private-key-and-certificate.mdx';
+import DecideAuthenticationMethodForLedger from '../common/_decide-authentication-method-for-ledger.mdx';
+import CreateCustomValuesOfByolLedgerForMinikube from './_create-custom-values-of-byol-ledger-for-minikube.mdx';
+import CreateSecretLedgerOnly from '../common/_create-secret-ledger-only.mdx';
+import CreateCustomValuesOfSchemaLoaderForMinikube from './_create-custom-values-of-schema-loader-for-minikube.mdx';
+import HelmCommandUsage from '../common/_scalardl-ledger-helm-command-usage.mdx';
+import ExposeLedgerServiceForMinikube from './_expose-ledger-service-for-minikube.mdx';
+import CheckYourDeployment from '../common/_check-your-deployment.mdx';
+import DeployYourApplicationAndSetUpScalarDlLedger from '../common/_deploy-your-application-and-set-up-scalardl-ledger.mdx';
+import OptionalSetupExampleByUsingCliToolsForLedger from '../common/_optional-setup-example-by-using-cli-tools-for-ledger.mdx';
+
+<h2>Deploy ScalarDL Ledger on minikube with a commercial license in a BYOL plan for development and testing purposes</h2>
+
+This section describes how to deploy ScalarDL Ledger on minikube for development and testing purposes.
+
+<h3>Prerequisites</h3>
+
+<Prerequisites />
+
+<h3>Deploy a Kubernetes cluster</h3>
+
+<DeployMinikube />
+
+<h3>Create a Kubernetes namespace</h3>
+
+<CreateKubernetesNamespace productName="ScalarDL Ledger" namespaceSuffix="_FOR_LEDGER" />
+
+<h3>Deploy a backend database</h3>
+
+<DeployDatabaseForMinikube productName="ScalarDL Ledger" postgresqlReleaseName="scalardl-ledger" namespaceSuffix="_FOR_LEDGER" />
+
+<h3>Create a paired private key and certificate for Asset Proofs</h3>
+
+<CreatePairOfPrivateKeyAndCertificateForAssetProof />
+
+<h3>Decide an authentication method</h3>
+
+<DecideAuthenticationMethodForLedger />
+
+<h3>Create a custom values file for ScalarDL Ledger</h3>
+
+<CreateCustomValuesOfByolLedgerForMinikube valuesFileName="scalardl-ledger" imageSuffix="-byol" />
+
+<h3>Create a custom values file for Schema Loader</h3>
+
+<CreateCustomValuesOfSchemaLoaderForMinikube valuesFileName="scalardl-ledger" productName="ScalarDL Ledger" schemaType="ledger" postgresqlReleaseName="scalardl-ledger" />
+
+<h3>Create a secret</h3>
+
+<CreateSecretLedgerOnly productName="ScalarDL Ledger" secretPrefix="scalardl-ledger" envKeyComponent="LEDGER" namespaceSuffix="_FOR_LEDGER" />
+
+<h3>Deploy ScalarDL Ledger by using a Helm Chart</h3>
+
+<HelmCommandUsage productName="ScalarDL Ledger" helmChartName="scalardl" valuesFileName="scalardl-ledger" schemaType="ledger" namespaceSuffix="_FOR_LEDGER" />
+
+<h3>Expose a service</h3>
+
+<ExposeLedgerServiceForMinikube />
+
+<h3>Check your deployment</h3>
+
+<CheckYourDeployment productName="ScalarDL Ledger" valuesKey="ledger" podName="scalardl-ledger-ledger" serviceName="scalardl-ledger" namespaceSuffix="_FOR_LEDGER" portFirstDigit="5" />
+
+<h3>Deploy your application and set up ScalarDL</h3>
+
+<DeployYourApplicationAndSetUpScalarDlLedger valuesKey="ledger" serviceName="scalardl-ledger" externalIp="127.0.0.1" />
+
+The deployment is complete, and you can now run your application. The following step is just an example, but it might help you understand the ScalarDL client application and CLI tools. Refer to it if needed.
+
+<h3>(Optional) Setup example by using CLI tools</h3>
+
+<OptionalSetupExampleByUsingCliToolsForLedger />
