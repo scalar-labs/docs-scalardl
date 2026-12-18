@@ -1,0 +1,38 @@
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import CodeBlock from '@theme/CodeBlock';
+
+<Tabs groupId="auth-method" queryString>
+  <TabItem value="hmac" label="HMAC" default>
+    <CodeBlock language="yaml">
+{`ledger:
+  ledgerProperties: |
+    scalar.dl.ledger.authentication.method=hmac
+    scalar.dl.ledger.authentication.hmac.cipher_key=\$\{env:SCALAR_DL_LEDGER_HMAC_CIPHER_KEY\}
+    scalar.dl.ledger.servers.authentication.hmac.secret_key=\$\{env:SCALAR_DL_SERVERS_AUTHENTICATION_HMAC_SECRET_KEY\}`}
+    </CodeBlock>
+  </TabItem>
+  <TabItem value="digital-signature" label="Digital signature">
+    If you use **digital-signature** as an authentication method, you also need to mount a private key file by using the configuration `ledger.extraVolumes` and `ledger.extraVolumeMounts`.
+    <CodeBlock language="yaml">
+{`ledger:
+  ledgerProperties: |
+    scalar.dl.ledger.authentication.method=digital-signature
+    scalar.dl.ledger.proof.private_key_path=/keys/scalardl-ledger-private-key-file
+  extraVolumes:
+    - name: "scalardl-ledger-private-key-secret-volume"
+      secret:
+        secretName: "scalardl-ledger-private-key-secret"
+  extraVolumeMounts:
+    - name: "scalardl-ledger-private-key-secret-volume"
+      mountPath: "/keys"
+      readOnly: true`}
+    </CodeBlock>
+  </TabItem>
+</Tabs>
+
+:::note
+
+In a later step, you will need to create a Kubernetes secret and set the configuration `ledger.secretName`.
+
+:::

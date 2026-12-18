@@ -1,0 +1,54 @@
+import SetContainerImageConfigurations from '../common/_set-container-image-configurations.mdx';
+import SetDatabaseConfigurationsForMinikube from './_set-database-configurations-for-minikube.mdx';
+import SetServiceConfigurations from '../common/_set-service-configurations.mdx';
+import SetLedgerHostInAuditorConfigForMinikube from './_set-ledger-host-in-auditor-config-for-minikube.mdx';
+import SetAuthenticationConfigurationsForAuditor from '../common/_set-authentication-configurations-for-auditor.mdx';
+import SetSecretNameConfigurations from '../common/_set-secret-name-configurations.mdx';
+import SetEnvoyConfigurations from '../common/_set-envoy-configurations.mdx';
+import SetLicenseKeyConfigurations from '../common/_set-license-key-configurations.mdx';
+import SetOptionalConfigurations from '../common/_set-optional-configurations.mdx';
+import ExampleCustomValuesOfAuditorForMinikube from './_example-custom-values-of-auditor-for-minikube.mdx';
+
+Create your custom values file <code>{props.valuesFileName}.yaml</code> based on your environment and your decisions in the previous steps.
+
+<h4>Set the required configurations</h4>
+
+1. Set the container image configurations.
+
+    <SetContainerImageConfigurations imageSuffix={props.imageSuffix} valuesKey="auditor" />
+
+1. Set the database configurations.
+
+    <SetDatabaseConfigurationsForMinikube valuesKey="auditor" postgresqlReleaseName="scalardl-auditor" />
+
+1. Set the service configurations.
+
+    <SetServiceConfigurations productName="ScalarDL Auditor" valuesKey="auditor" />
+
+1. Set the ScalarDL Ledger host configuration.
+
+    <SetLedgerHostInAuditorConfigForMinikube />
+
+1. Set the authentication method configurations.
+
+    <SetAuthenticationConfigurationsForAuditor />
+
+1. Set the secret name configurations.
+
+    <SetSecretNameConfigurations valuesKey="auditor" secretPrefix="scalardl-auditor" />
+
+1. Set the Envoy configurations.
+
+    <SetEnvoyConfigurations />
+
+1. Set the license key configurations.
+
+    <SetLicenseKeyConfigurations valuesKey="auditor" />
+
+<h4>Set the optional configurations</h4>
+
+<SetOptionalConfigurations productName="ScalarDL Auditor" pathName="scalardl-auditor" />
+
+<h4>Example of the custom values file named <code>{props.valuesFileName}.yaml</code></h4>
+
+<ExampleCustomValuesOfAuditorForMinikube />

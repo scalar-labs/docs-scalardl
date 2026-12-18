@@ -1,0 +1,37 @@
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import CodeBlock from '@theme/CodeBlock';
+
+Create a properties file based on your choice of the authentication method and save it as the file name `scalardl-example.properties`.
+
+<Tabs groupId="auth-method" queryString>
+  <TabItem value="hmac" label="HMAC" default>
+    <CodeBlock language="properties">
+{`# Ledger configuration
+scalar.dl.client.server.host=<LEDGER_ENDPOINT_SERVICE_NAME>.<KUBERNETES_NAMESPACE_FOR_LEDGER>.svc.cluster.local
+
+# Client configuration
+scalar.dl.client.authentication.method=hmac
+scalar.dl.client.entity.id=client
+scalar.dl.client.entity.identity.hmac.secret_key=<HMAC_CLIENT_SECRET_KEY>`}
+    </CodeBlock>
+  </TabItem>
+  <TabItem value="digital-signature" label="Digital signature">
+    <CodeBlock language="properties">
+{`# Ledger configuration
+scalar.dl.client.server.host=<LEDGER_ENDPOINT_SERVICE_NAME>.<KUBERNETES_NAMESPACE_FOR_LEDGER>.svc.cluster.local
+
+# Client configuration
+scalar.dl.client.authentication.method=digital-signature
+scalar.dl.client.entity.id=client
+scalar.dl.client.entity.identity.digital_signature.private_key_path=/keys/client/client-key.pem
+scalar.dl.client.entity.identity.digital_signature.cert_path=/keys/client/client-cert.pem`}
+    </CodeBlock>
+  </TabItem>
+</Tabs>
+
+:::note
+
+You can see the concrete value of `<LEDGER_ENDPOINT_SERVICE_NAME>` from the command result of `kubectl get svc -n <KUBERNETES_NAMESPACE_FOR_LEDGER>` that you ran in the previous step **Check your deployment**. The endpoint service name has the suffix `-endpoint`, for example, <code>scalardl-ledger-endpoint</code>.
+
+:::
