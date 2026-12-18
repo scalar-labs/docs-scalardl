@@ -1,0 +1,63 @@
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import CodeBlock from '@theme/CodeBlock';
+
+<Tabs groupId="auth-method" queryString>
+  <TabItem value="hmac" label="HMAC" default>
+    <CodeBlock language="yaml">
+{`auditor:
+  image:
+    repository: "ghcr.io/scalar-labs/scalardl-auditor-byol"
+  auditorProperties: |
+    scalar.db.storage=jdbc
+    scalar.db.contact_points=jdbc:postgresql://postgresql-scalardl-auditor:5432/postgres
+    scalar.db.username=\$\{env:SCALAR_DB_POSTGRES_USERNAME\}
+    scalar.db.password=\$\{env:SCALAR_DB_POSTGRES_PASSWORD\}
+    scalar.dl.auditor.ledger.host=<LEDGER_ENDPOINT_SERVICE_NAME>.<KUBERNETES_NAMESPACE_FOR_LEDGER>.svc.cluster.local
+    scalar.dl.auditor.authentication.method=hmac
+    scalar.dl.auditor.authentication.hmac.cipher_key=\$\{env:SCALAR_DL_AUDITOR_HMAC_CIPHER_KEY\}
+    scalar.dl.auditor.servers.authentication.hmac.secret_key=\$\{env:SCALAR_DL_SERVERS_AUTHENTICATION_HMAC_SECRET_KEY\}
+    scalar.dl.licensing.license_key=<YOUR_LICENSE_KEY>
+    scalar.dl.licensing.license_check_cert_pem=<LICENSE_CHECK_CERT_PEM>
+  authentication:
+    method: "hmac"
+  service:
+    type: "LoadBalancer"
+  secretName: "scalardl-auditor-credentials"
+envoy:
+  enabled: false`}
+    </CodeBlock>
+  </TabItem>
+  <TabItem value="digital-signature" label="Digital signature">
+    <CodeBlock language="yaml">
+{`auditor:
+  image:
+    repository: "ghcr.io/scalar-labs/scalardl-auditor-byol"
+  auditorProperties: |
+    scalar.db.storage=jdbc
+    scalar.db.contact_points=jdbc:postgresql://postgresql-scalardl-auditor:5432/postgres
+    scalar.db.username=\$\{env:SCALAR_DB_POSTGRES_USERNAME\}
+    scalar.db.password=\$\{env:SCALAR_DB_POSTGRES_PASSWORD\}
+    scalar.dl.auditor.ledger.host=<LEDGER_ENDPOINT_SERVICE_NAME>.<KUBERNETES_NAMESPACE_FOR_LEDGER>.svc.cluster.local
+    scalar.dl.auditor.authentication.method=digital-signature
+    scalar.dl.auditor.private_key_path=/keys/scalardl-auditor-private-key-file
+    scalar.dl.licensing.license_key=<YOUR_LICENSE_KEY>
+    scalar.dl.licensing.license_check_cert_pem=<LICENSE_CHECK_CERT_PEM>
+  authentication:
+    method: "digital-signature"
+  extraVolumes:
+    - name: "scalardl-auditor-private-key-secret-volume"
+      secret:
+        secretName: "scalardl-auditor-private-key-secret"
+  extraVolumeMounts:
+    - name: "scalardl-auditor-private-key-secret-volume"
+      mountPath: "/keys"
+      readOnly: true
+  service:
+    type: "LoadBalancer"
+  secretName: "scalardl-auditor-credentials"
+envoy:
+  enabled: false`}
+    </CodeBlock>
+  </TabItem>
+</Tabs>

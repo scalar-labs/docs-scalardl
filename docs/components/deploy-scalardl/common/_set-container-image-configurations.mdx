@@ -1,0 +1,9 @@
+import CodeBlock from '@theme/CodeBlock';
+
+Set the container image configuration to <code>{props.valuesKey}.image.repository</code>.
+
+<CodeBlock language="yaml">
+{`${props.valuesKey}:
+  image:
+    repository: "ghcr.io/scalar-labs/scalardl-${props.valuesKey}${props.imageSuffix}"`}
+</CodeBlock>

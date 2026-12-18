@@ -1,0 +1,42 @@
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import CodeBlock from '@theme/CodeBlock';
+
+<Tabs groupId="auth-method" queryString>
+  <TabItem value="hmac" label="HMAC" default>
+    <CodeBlock language="yaml">
+{`auditor:
+  auditorProperties: |
+    scalar.dl.auditor.authentication.method=hmac
+    scalar.dl.auditor.authentication.hmac.cipher_key=\$\{env:SCALAR_DL_AUDITOR_HMAC_CIPHER_KEY\}
+    scalar.dl.auditor.servers.authentication.hmac.secret_key=\$\{env:SCALAR_DL_SERVERS_AUTHENTICATION_HMAC_SECRET_KEY\}
+  authentication:
+    method: "hmac"`}
+    </CodeBlock>
+  </TabItem>
+  <TabItem value="digital-signature" label="Digital signature">
+    If you use **digital-signature** as an authentication method, you also need to mount a private key file by using the configuration `auditor.extraVolumes` and `auditor.extraVolumeMounts`.
+    <CodeBlock language="yaml">
+{`auditor:
+  auditorProperties: |
+    scalar.dl.auditor.authentication.method=digital-signature
+    scalar.dl.auditor.private_key_path=/keys/scalardl-auditor-private-key-file
+  authentication:
+    method: "digital-signature"
+  extraVolumes:
+    - name: "scalardl-auditor-private-key-secret-volume"
+      secret:
+        secretName: "scalardl-auditor-private-key-secret"
+  extraVolumeMounts:
+    - name: "scalardl-auditor-private-key-secret-volume"
+      mountPath: "/keys"
+      readOnly: true`}
+    </CodeBlock>
+  </TabItem>
+</Tabs>
+
+:::note
+
+In a later step, you will need to create a Kubernetes secret and set the configuration `auditor.secretName`.
+
+:::
