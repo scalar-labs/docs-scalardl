@@ -1,0 +1,90 @@
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import CodeBlock from '@theme/CodeBlock';
+
+Create a manifest file to deploy a pod for example and save it as file name `scalardl-example.yaml`.
+
+<Tabs groupId="auth-method" queryString>
+  <TabItem value="hmac" label="HMAC" default>
+    <CodeBlock language="yaml">
+{`apiVersion: v1
+kind: Pod
+metadata:
+  name: "scalardl-example"
+spec:
+  containers:
+    - name: scalardl-example
+      image: eclipse-temurin:21-jre-jammy
+      command: ['sleep']
+      args: ['inf']
+      env:
+        - name: SCALARDL_CLIENT_SDK_VERSION
+          value: "<SCALARDL_CLIENT_SDK_VERSION>"
+      volumeMounts:
+        - name: "scalardl-example-properties"
+          mountPath: "/scalardl-example"
+          readOnly: true
+  volumes:
+    - name: "scalardl-example-properties"
+      secret:
+        secretName: "scalardl-example-properties"
+  restartPolicy: Never
+  terminationGracePeriodSeconds: 0`}
+    </CodeBlock>
+  </TabItem>
+  <TabItem value="digital-signature" label="Digital signature">
+    <CodeBlock language="yaml">
+{`apiVersion: v1
+kind: Pod
+metadata:
+  name: "scalardl-example"
+spec:
+  containers:
+    - name: scalardl-example
+      image: eclipse-temurin:21-jre-jammy
+      command: ['sleep']
+      args: ['inf']
+      env:
+        - name: SCALARDL_CLIENT_SDK_VERSION
+          value: "<SCALARDL_CLIENT_SDK_VERSION>"
+      volumeMounts:
+        - name: "scalardl-example-properties"
+          mountPath: "/scalardl-example"
+          readOnly: true
+        - name: "example-client-keys"
+          mountPath: "/keys/client"
+          readOnly: true${props.ledgerWithAuditor ? `
+        - name: "example-ledger-keys"
+          mountPath: "/keys/ledger"
+          readOnly: true
+        - name: "example-auditor-keys"
+          mountPath: "/keys/auditor"
+          readOnly: true` : ''}
+  volumes:
+    - name: "scalardl-example-properties"
+      secret:
+        secretName: "scalardl-example-properties"
+    - name: "example-client-keys"
+      secret:
+        secretName: "example-client-keys"${props.ledgerWithAuditor ? `
+    - name: "example-ledger-keys"
+      secret:
+        secretName: "example-client-keys"
+        items:
+          - key: "ledger-key.pem"
+            path: "ledger-key.pem"
+          - key: "ledger-cert.pem"
+            path: "ledger-cert.pem"
+    - name: "example-auditor-keys"
+      secret:
+        secretName: "example-client-keys"
+        items:
+          - key: "auditor-key.pem"
+            path: "auditor-key.pem"
+          - key: "auditor-cert.pem"
+            path: "auditor-cert.pem"` : ''}
+  restartPolicy: Never
+  terminationGracePeriodSeconds: 0`}
+    </CodeBlock>
+  </TabItem>
+</Tabs>

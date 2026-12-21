@@ -1,0 +1,22 @@
+import CodeBlock from '@theme/CodeBlock';
+import SetDatabaseConfigurations from '../common/_set-database-configurations.mdx';
+
+If you deployed the PostgreSQL pod by following **Deploy a backend database**, set the following configurations, replacing the contents in the angle brackets as described.
+
+<CodeBlock language="yaml">
+{`${props.valuesKey}:
+  ${props.valuesKey}Properties: |
+    scalar.db.storage=jdbc
+    scalar.db.contact_points=jdbc:postgresql://postgresql-${props.postgresqlReleaseName}:5432/postgres
+    scalar.db.username=\$\{env:SCALAR_DB_POSTGRES_USERNAME\}
+    scalar.db.password=\$\{env:SCALAR_DB_POSTGRES_PASSWORD\}`}
+</CodeBlock>
+
+:::note
+
+- In a later step, you will need to create a Kubernetes secret and set the configuration <code>{props.valuesKey}.secretName</code>.
+- If you chose other databases in **Deploy a backend database**, set the database configurations in <code>{props.valuesKey}.{props.valuesKey}Properties</code>. Select one of the following databases to see an example of these configurations. Also, please replace the contents in the angle brackets as described.
+
+<SetDatabaseConfigurations valuesKey={props.valuesKey} />
+
+:::

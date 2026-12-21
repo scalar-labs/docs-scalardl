@@ -1,0 +1,26 @@
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import CodeBlock from '@theme/CodeBlock';
+
+Based on the connectivity of {props.productName}, you need to set <code>{props.valuesKey}.service.type</code>. Select one of the following types of connections to see an example of this configuration.
+
+<Tabs groupId="connectivity" queryString>
+  <TabItem value="external-k8s" label="Access from outside the Kubernetes cluster" default>
+  If your application accesses {props.productName} from outside of the Kubernetes cluster, set <code>{props.valuesKey}.service.type</code> to `LoadBalancer`.
+
+  <CodeBlock language="yaml">
+{`${props.valuesKey}:
+  service:
+    type: "LoadBalancer"`}
+  </CodeBlock>
+  </TabItem>
+  <TabItem value="internal-k8s" label="Access from inside the Kubernetes cluster">
+  If your application accesses {props.productName} from inside of the Kubernetes cluster, set <code>{props.valuesKey}.service.type</code> to `ClusterIP`.
+
+  <CodeBlock language="yaml">
+{`${props.valuesKey}:
+  service:
+    type: "ClusterIP"`}
+  </CodeBlock>
+  </TabItem>
+</Tabs>

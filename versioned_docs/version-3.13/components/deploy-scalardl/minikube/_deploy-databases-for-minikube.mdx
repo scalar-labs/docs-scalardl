@@ -1,0 +1,40 @@
+import CodeBlock from '@theme/CodeBlock';
+
+You can use a PostgreSQL container deployed in the Kubernetes cluster for testing in the minikube environment. You can deploy a PostgreSQL pod as follows:
+
+1. Add the Bitnami Helm Chart repository.
+
+    ```console
+    helm repo add bitnami https://charts.bitnami.com/bitnami
+    ```
+
+1. Update the Helm Chart repository to keep it up-to-date.
+
+    ```console
+    helm repo update bitnami
+    ```
+
+1. Deploy a PostgreSQL pod by using the `helm install` command, replacing the contents in the angle brackets as described.
+
+    <CodeBlock language="console">
+    {`helm install postgresql-${props.postgresqlReleaseName} bitnami/postgresql \\
+     --set auth.postgresPassword=postgres \\
+     --set primary.persistence.enabled=false \\
+     -n <KUBERNETES_NAMESPACE${props.namespaceSuffix}>`}
+    </CodeBlock>
+
+    :::note
+
+    - The default username is `postgres` and the password is set to `postgres` via `auth.postgresPassword`. These simple defaults are intended for minikube testing only. Do not reuse them in production.
+    - You can use other databases for testing. You can see the supported backend databases for {props.productName} on the [Requirements](./requirements#databases) page.
+
+    :::
+
+1. Wait for the PostgreSQL pod to run.
+
+    <CodeBlock language="console">
+    {`kubectl wait --timeout=180s \\
+     --for=condition=Ready \\
+     pod/postgresql-${props.postgresqlReleaseName}-0 \\
+     -n <KUBERNETES_NAMESPACE${props.namespaceSuffix}>`}
+    </CodeBlock>
