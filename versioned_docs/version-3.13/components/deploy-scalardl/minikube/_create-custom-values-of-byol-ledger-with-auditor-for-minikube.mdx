@@ -1,0 +1,54 @@
+import SetContainerImageConfigurations from '../common/_set-container-image-configurations.mdx';
+import SetDatabaseConfigurationsForMinikube from './_set-database-configurations-for-minikube.mdx';
+import SetServiceConfigurations from '../common/_set-service-configurations.mdx';
+import SetAssetProofAndAuditorConfigurations from '../common/_set-asset-proof-and-auditor-configurations.mdx';
+import SetAuthenticationConfigurationsForLedgerWithAuditor from '../common/_set-authentication-configurations-for-ledger-with-auditor.mdx';
+import SetSecretNameConfigurations from '../common/_set-secret-name-configurations.mdx';
+import SetEnvoyConfigurations from '../common/_set-envoy-configurations.mdx';
+import SetLicenseKeyConfigurations from '../common/_set-license-key-configurations.mdx';
+import SetOptionalConfigurations from '../common/_set-optional-configurations.mdx';
+import ExampleCustomValuesOfLedgerWithAuditorForMinikube from './_example-custom-values-of-ledger-with-auditor-for-minikube.mdx';
+
+Create your custom values file <code>{props.valuesFileName}.yaml</code> based on your environment and your decisions in the previous steps.
+
+<h4>Set the required configurations</h4>
+
+1. Set the container image configurations.
+
+    <SetContainerImageConfigurations imageSuffix={props.imageSuffix} valuesKey="ledger" />
+
+1. Set the database configurations.
+
+    <SetDatabaseConfigurationsForMinikube valuesKey="ledger" postgresqlReleaseName="scalardl-ledger" />
+
+1. Set the service configurations.
+
+    <SetServiceConfigurations productName="ScalarDL Ledger" valuesKey="ledger" />
+
+1. Set the [Asset Proof](./how-to-write-applications#what-is-asset-proof) and Auditor configurations.
+
+    <SetAssetProofAndAuditorConfigurations />
+
+1. Set the authentication method configurations.
+
+    <SetAuthenticationConfigurationsForLedgerWithAuditor />
+
+1. Set the secret name configurations.
+
+    <SetSecretNameConfigurations valuesKey="ledger" secretPrefix="scalardl-ledger" />
+
+1. Set the Envoy configurations.
+
+    <SetEnvoyConfigurations />
+
+1. Set the license key configurations.
+
+    <SetLicenseKeyConfigurations valuesKey="ledger" />
+
+<h4>Set the optional configurations</h4>
+
+<SetOptionalConfigurations productName="ScalarDL Ledger" pathName="scalardl-ledger" />
+
+<h4>Example of the custom values file named <code>{props.valuesFileName}.yaml</code></h4>
+
+<ExampleCustomValuesOfLedgerWithAuditorForMinikube />

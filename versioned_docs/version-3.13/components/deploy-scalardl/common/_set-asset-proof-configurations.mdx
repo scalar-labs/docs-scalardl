@@ -1,0 +1,22 @@
+import CodeBlock from '@theme/CodeBlock';
+
+[Asset Proof](./how-to-write-applications#what-is-asset-proof) is disabled by default, but enabling it is recommended so that clients can verify the integrity of assets managed by ScalarDL Ledger.
+
+<CodeBlock language="yaml">
+{`ledger:
+  ledgerProperties: |
+    scalar.dl.ledger.proof.enabled=true
+    scalar.dl.ledger.proof.private_key_path=/keys/scalardl-ledger-private-key-file`}
+</CodeBlock>
+
+:::note
+
+If you have special reasons to disable [Asset Proof](./how-to-write-applications#what-is-asset-proof), you can disable it by setting `scalar.dl.ledger.proof.enabled=false`. In this case, you don't need to set `scalar.dl.ledger.proof.private_key_path`.
+
+<CodeBlock language="yaml">
+{`ledger:
+  ledgerProperties: |
+    scalar.dl.ledger.proof.enabled=false`}
+</CodeBlock>
+
+:::

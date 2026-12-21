@@ -1,0 +1,35 @@
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import CodeBlock from '@theme/CodeBlock';
+
+<CodeBlock language="console">
+{`kubectl get svc -n <KUBERNETES_NAMESPACE${props.namespaceSuffix}>`}
+</CodeBlock>
+
+<Tabs groupId="connectivity" queryString>
+  <TabItem value="external-k8s" label="Access from outside the Kubernetes cluster" default>
+  If you set <code>{props.valuesKey}.service.type</code> to `LoadBalancer` in **Create a custom values file**, you'll see the IP address or hostname in the `EXTERNAL-IP` column for the service with the suffix `-endpoint`, for example, as follows (columns may not align exactly depending on the actual service name length):
+
+  <CodeBlock language="console">
+{`$ kubectl get svc -n <KUBERNETES_NAMESPACE${props.namespaceSuffix}>
+NAME                       TYPE           CLUSTER-IP     EXTERNAL-IP   PORT(S)                           AGE
+kubernetes                 ClusterIP      10.96.0.1      <none>        443/TCP                           6m33s
+${props.serviceName}-endpoint   LoadBalancer   10.99.89.219   127.0.0.1     ${props.portFirstDigit}0051:31105/TCP,${props.portFirstDigit}0052:30685/TCP   4m32s
+${props.serviceName}-headless   ClusterIP      None           <none>        ${props.portFirstDigit}0051/TCP,${props.portFirstDigit}0053/TCP,${props.portFirstDigit}0052/TCP     4m32s
+${props.serviceName}-metrics    ClusterIP      10.110.7.252   <none>        8080/TCP                          4m32s`}
+  </CodeBlock>
+
+  </TabItem>
+  <TabItem value="internal-k8s" label="Access from inside the Kubernetes cluster">
+  If you set <code>{props.valuesKey}.service.type</code> to `ClusterIP` in **Create a custom values file**, you'll see the IP address in the `CLUSTER-IP` column for the service with the suffix `-endpoint`, for example, as follows. The columns may not align exactly depending on the actual service name length:
+
+  <CodeBlock language="console">
+{`$ kubectl get svc -n <KUBERNETES_NAMESPACE${props.namespaceSuffix}>
+NAME                       TYPE           CLUSTER-IP     EXTERNAL-IP   PORT(S)                           AGE
+kubernetes                 ClusterIP      10.96.0.1      <none>        443/TCP                           6m33s
+${props.serviceName}-endpoint   ClusterIP      10.99.89.219   <none>        ${props.portFirstDigit}0051:31105/TCP,${props.portFirstDigit}0052:30685/TCP   4m32s
+${props.serviceName}-headless   ClusterIP      None           <none>        ${props.portFirstDigit}0051/TCP,${props.portFirstDigit}0053/TCP,${props.portFirstDigit}0052/TCP     4m32s
+${props.serviceName}-metrics    ClusterIP      10.110.7.252   <none>        8080/TCP                          4m32s`}
+  </CodeBlock>
+  </TabItem>
+</Tabs>

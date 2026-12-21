@@ -1,0 +1,19 @@
+If you use [Asset Proof](./how-to-write-applications#what-is-asset-proof), you will need to mount a private key for signing Asset Proofs on ScalarDL Ledger pods.
+
+```yaml
+ledger:
+  extraVolumes:
+    - name: "scalardl-ledger-private-key-secret-volume"
+      secret:
+        secretName: "scalardl-ledger-private-key-secret"
+  extraVolumeMounts:
+    - name: "scalardl-ledger-private-key-secret-volume"
+      mountPath: "/keys"
+      readOnly: true
+```
+
+:::note
+
+In a later step, you will need to create a Kubernetes secret named `scalardl-ledger-private-key-secret`.
+
+:::

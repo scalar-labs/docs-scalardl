@@ -1,0 +1,7 @@
+import CodeBlock from '@theme/CodeBlock';
+
+1. Create a Kubernetes namespace to deploy {props.productName} in, replacing the contents in the angle brackets as described.
+
+    <CodeBlock language="console">
+    {`kubectl create ns <KUBERNETES_NAMESPACE${props.namespaceSuffix}>`}
+    </CodeBlock>

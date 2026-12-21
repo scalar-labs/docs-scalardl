@@ -1,0 +1,181 @@
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import CodeBlock from '@theme/CodeBlock';
+
+As a final step before you run your application, you need to create a properties file (for example, `client.properties`) for your application.
+
+First, you need to check the endpoint service information by using the following commands, replacing the contents in the angle brackets as described:
+
+**For Ledger**
+
+Based on where your application accesses ScalarDL from and which authentication method you use, you can see the example properties file.
+
+<Tabs groupId="connectivity" queryString>
+  <TabItem value="external-k8s" label="Access from outside the Kubernetes cluster" default>
+  If your application accesses ScalarDL from outside the Kubernetes cluster (if you set `ledger.service.type` and `auditor.service.type` to `LoadBalancer` in **Create a custom values file**), you will need to set the IP address or hostname in the `EXTERNAL-IP` column of the service with the suffix `-endpoint` to `scalar.dl.client.server.host` and `scalar.dl.client.auditor.host`.
+  <CodeBlock language="console">
+{`$ kubectl get svc -n <KUBERNETES_NAMESPACE_FOR_LEDGER>
+NAME                            TYPE           CLUSTER-IP      EXTERNAL-IP   PORT(S)                           AGE
+scalardl-ledger-endpoint        LoadBalancer   10.103.60.141   127.0.0.1     50051:32358/TCP,50052:31914/TCP   167m
+scalardl-ledger-headless        ClusterIP      None            <none>        50051/TCP,50053/TCP,50052/TCP     167m
+scalardl-ledger-metrics         ClusterIP      10.96.143.192   <none>        8080/TCP                          167m`}
+  </CodeBlock>
+  <CodeBlock language="console">
+{`$ kubectl get svc -n <KUBERNETES_NAMESPACE_FOR_AUDITOR>
+NAME                             TYPE           CLUSTER-IP      EXTERNAL-IP   PORT(S)                           AGE
+scalardl-auditor-endpoint        LoadBalancer   10.100.93.102   127.0.0.1     40051:32455/TCP,40052:31864/TCP   20m
+scalardl-auditor-headless        ClusterIP      None            <none>        40051/TCP,40053/TCP,40052/TCP     20m
+scalardl-auditor-metrics         ClusterIP      10.103.37.111   <none>        8080/TCP                          20m`}
+  </CodeBlock>
+  For example, your properties file will be one of the following, depending on your authentication method.
+  <Tabs groupId="auth-method" queryString>
+    <TabItem value="hmac" label="HMAC" default>
+      <CodeBlock language="properties">
+{`# Ledger configuration
+# The value of "EXTERNAL-IP" of the Ledger service with the "-endpoint" suffix.
+scalar.dl.client.server.host=${props.externalIp}
+
+# Auditor configuration
+scalar.dl.client.auditor.enabled=true
+# The value of "EXTERNAL-IP" of the Auditor service with the "-endpoint" suffix.
+scalar.dl.client.auditor.host=${props.externalIp}
+
+# Client configuration
+scalar.dl.client.authentication.method=hmac
+scalar.dl.client.entity.id=client
+scalar.dl.client.entity.identity.hmac.secret_key=<HMAC_CLIENT_SECRET_KEY>`}
+      </CodeBlock>
+    </TabItem>
+    <TabItem value="digital-signature" label="Digital signature">
+      <CodeBlock language="properties">
+{`# Ledger configuration
+# The value of "EXTERNAL-IP" of the Ledger service with the "-endpoint" suffix.
+scalar.dl.client.server.host=${props.externalIp}
+
+# Auditor configuration
+scalar.dl.client.auditor.enabled=true
+# The value of "EXTERNAL-IP" of the Auditor service with the "-endpoint" suffix.
+scalar.dl.client.auditor.host=${props.externalIp}
+
+# Client configuration
+scalar.dl.client.authentication.method=digital-signature
+scalar.dl.client.entity.id=client
+scalar.dl.client.entity.identity.digital_signature.private_key_path=/path/to/your/client/private-key.pem
+scalar.dl.client.entity.identity.digital_signature.cert_path=/path/to/your/client/certificate.pem`}
+      </CodeBlock>
+      In addition, before running your application, you need to register the certificates of ScalarDL Ledger and ScalarDL Auditor that you created in the previous step **Decide an authentication method**. You can register the certificates in one of the following ways:
+
+      - **CLI tools:** Run the `scalardl register-cert` command twice: once with a properties file for the ScalarDL Ledger entity and once with a properties file for the ScalarDL Auditor entity. You can see the concrete example commands and properties files in the later step **(Optional) Setup example by using CLI tools**.
+      - **Client SDK:** In your application, create a client service configured with the entity of ScalarDL Ledger and call the `registerCertificate()` API, and do the same with the entity of ScalarDL Auditor, by using the Client SDK.
+    </TabItem>
+  </Tabs>
+  </TabItem>
+  <TabItem value="internal-k8s" label="Access from inside the Kubernetes cluster">
+  If your application accesses ScalarDL from inside the Kubernetes cluster (if you set `ledger.service.type` and `auditor.service.type` to `ClusterIP` in **Create a custom values file**), you will need to set the name of the service with the suffix `-endpoint` and the Kubernetes namespace to `scalar.dl.client.server.host` and `scalar.dl.client.auditor.host`.
+  <CodeBlock language="console">
+{`$ kubectl get svc -n <KUBERNETES_NAMESPACE_FOR_LEDGER>
+NAME                            TYPE           CLUSTER-IP      EXTERNAL-IP   PORT(S)                           AGE
+scalardl-ledger-endpoint        ClusterIP      10.103.60.141   <none>        50051:32358/TCP,50052:31914/TCP   167m
+scalardl-ledger-headless        ClusterIP      None            <none>        50051/TCP,50053/TCP,50052/TCP     167m
+scalardl-ledger-metrics         ClusterIP      10.96.143.192   <none>        8080/TCP                          167m`}
+  </CodeBlock>
+  <CodeBlock language="console">
+{`$ kubectl get svc -n <KUBERNETES_NAMESPACE_FOR_AUDITOR>
+NAME                             TYPE           CLUSTER-IP      EXTERNAL-IP   PORT(S)                           AGE
+scalardl-auditor-endpoint        ClusterIP      10.100.93.102   <none>        40051:32455/TCP,40052:31864/TCP   20m
+scalardl-auditor-headless        ClusterIP      None            <none>        40051/TCP,40053/TCP,40052/TCP     20m
+scalardl-auditor-metrics         ClusterIP      10.103.37.111   <none>        8080/TCP                          20m`}
+  </CodeBlock>
+  For example, your properties file will be one of the following, depending on your authentication method.
+  <Tabs groupId="auth-method" queryString>
+    <TabItem value="hmac" label="HMAC" default>
+      <CodeBlock language="properties">
+{`# Ledger configuration
+# The name of the Ledger service with the "-endpoint" suffix.
+scalar.dl.client.server.host=scalardl-ledger-endpoint.<KUBERNETES_NAMESPACE_FOR_LEDGER>.svc.cluster.local
+
+# Auditor configuration
+scalar.dl.client.auditor.enabled=true
+# The name of the Auditor service with the "-endpoint" suffix.
+scalar.dl.client.auditor.host=scalardl-auditor-endpoint.<KUBERNETES_NAMESPACE_FOR_AUDITOR>.svc.cluster.local
+
+# Client configuration
+scalar.dl.client.authentication.method=hmac
+scalar.dl.client.entity.id=client
+scalar.dl.client.entity.identity.hmac.secret_key=<HMAC_CLIENT_SECRET_KEY>`}
+      </CodeBlock>
+    </TabItem>
+    <TabItem value="digital-signature" label="Digital signature">
+      <CodeBlock language="properties">
+{`# Ledger configuration
+# The name of the Ledger service with the "-endpoint" suffix.
+scalar.dl.client.server.host=scalardl-ledger-endpoint.<KUBERNETES_NAMESPACE_FOR_LEDGER>.svc.cluster.local
+
+# Auditor configuration
+scalar.dl.client.auditor.enabled=true
+# The name of the Auditor service with the "-endpoint" suffix.
+scalar.dl.client.auditor.host=scalardl-auditor-endpoint.<KUBERNETES_NAMESPACE_FOR_AUDITOR>.svc.cluster.local
+
+# Client configuration
+scalar.dl.client.authentication.method=digital-signature
+scalar.dl.client.entity.id=client
+scalar.dl.client.entity.identity.digital_signature.private_key_path=/path/to/your/client/private-key.pem
+scalar.dl.client.entity.identity.digital_signature.cert_path=/path/to/your/client/certificate.pem`}
+      </CodeBlock>
+      In addition, before running your application, you need to register the certificates of ScalarDL Ledger and ScalarDL Auditor that you created in the previous step **Decide an authentication method**. You can register the certificates in one of the following ways:
+
+      - **CLI tools:** Run the `scalardl register-cert` command twice: once with a properties file for the ScalarDL Ledger entity and once with a properties file for the ScalarDL Auditor entity. You can see the concrete example commands and properties files in the later step **(Optional) Setup example by using CLI tools**.
+      - **Client SDK:** In your application, create a client service configured with the entity of ScalarDL Ledger and call the `registerCertificate()` API, and do the same with the entity of ScalarDL Auditor, by using the Client SDK.
+    </TabItem>
+  </Tabs>
+  </TabItem>
+</Tabs>
+
+Please specify the above `client.properties` file that you created in this step when you run your application to access ScalarDL.
+
+In addition, depending on the abstraction that your application is based on (specifically, HashStore, TableStore, or Ledger), the setup instructions are different. Select an abstraction and follow the instructions.
+
+<Tabs groupId="abstractions" queryString>
+  <TabItem value="hashstore" label="HashStore" default>
+    When creating `HashStoreClientService` in your application, the client certificate or secret key and the necessary contracts for using HashStore are automatically registered based on the configuration in `client.properties`. Thus, you don't have to manually bootstrap HashStore clients. If you would like to do it manually, for example, for testing purposes, download the HashStore Client SDK from [GitHub Releases](https://github.com/scalar-labs/scalardl/releases) and run the following command, replacing the contents in the angle brackets as described.
+
+    ```console
+    scalardl-hashstore bootstrap --properties <CLIENT_PROPERTIES_FILE>
+    ```
+
+:::note
+
+- You need to select the appropriate version and download the Client SDK based on the ScalarDL version you deployed. You can see the version compatibility between ScalarDL and the Client SDK in [ScalarDL compatibility with client SDKs](./compatibility#scalardl-compatibility-with-client-sdks).
+- You can see the details on the CLI tool in [ScalarDL HashStore Command Reference](./scalardl-hashstore-command-reference).
+
+:::
+  </TabItem>
+  <TabItem value="tablestore" label="TableStore">
+    When creating `TableStoreClientService` in your application, the client certificate or secret key and the necessary contracts for using TableStore are automatically registered based on the configuration in `client.properties`. Thus, you don't have to manually bootstrap TableStore clients. If you would like to do it manually, for example, for testing purposes, download the TableStore Client SDK from [GitHub Releases](https://github.com/scalar-labs/scalardl/releases) and run the following command, replacing the contents in the angle brackets as described.
+
+    ```console
+    scalardl-tablestore bootstrap --properties <CLIENT_PROPERTIES_FILE>
+    ```
+
+:::note
+
+- You need to select the appropriate version and download the Client SDK based on the ScalarDL version you deployed. You can see the version compatibility between ScalarDL and the Client SDK in [ScalarDL compatibility with client SDKs](./compatibility#scalardl-compatibility-with-client-sdks).
+- You can see the details on the CLI tool in [ScalarDL TableStore Command Reference](./scalardl-tablestore-command-reference).
+
+:::
+  </TabItem>
+  <TabItem value="ledger" label="Ledger">
+    When you set up Ledger clients, you need to run the client commands, which are included in the Client SDK. Download the Client SDK from [GitHub Releases](https://github.com/scalar-labs/scalardl/releases) and run the following command, replacing the contents in the angle brackets as described
+
+    ```console
+    scalardl bootstrap --properties <CLIENT_PROPERTIES_FILE>
+    ```
+
+:::note
+
+- You need to select the appropriate version and download the Client SDK based on the ScalarDL version you deployed. You can see the version compatibility between ScalarDL and the Client SDK in [ScalarDL compatibility with client SDKs](./compatibility#scalardl-compatibility-with-client-sdks).
+- You can see the details on the CLI tool in [ScalarDL Client Command Reference](./scalardl-command-reference).
+
+:::
+  </TabItem>
+</Tabs>
