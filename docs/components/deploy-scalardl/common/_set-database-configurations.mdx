@@ -1,0 +1,46 @@
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import CodeBlock from '@theme/CodeBlock';
+
+<Tabs groupId="databases" queryString>
+  <TabItem value="jdbc" label="JDBC databases" default>
+    <CodeBlock language="yaml">
+{`${props.valuesKey}:
+  ${props.valuesKey}Properties: |
+    scalar.db.storage=jdbc
+    scalar.db.contact_points=<JDBC_URL>
+    scalar.db.username=<USERNAME>
+    scalar.db.password=<PASSWORD>`}
+    </CodeBlock>
+  </TabItem>
+  <TabItem value="dynamodb" label="DynamoDB">
+    <CodeBlock language="yaml">
+{`${props.valuesKey}:
+  ${props.valuesKey}Properties: |
+    scalar.db.storage=dynamo
+    scalar.db.contact_points=<AWS_REGION>
+    scalar.db.username=<ACCESS_KEY>
+    scalar.db.password=<SECRET_ACCESS_KEY>`}
+    </CodeBlock>
+  </TabItem>
+  <TabItem value="cosmosdb" label="Cosmos DB for NoSQL">
+    <CodeBlock language="yaml">
+{`${props.valuesKey}:
+  ${props.valuesKey}Properties: |
+    scalar.db.storage=cosmos
+    scalar.db.contact_points=<COSMOS_DB_FOR_NOSQL_URI>
+    # Cosmos DB for NoSQL uses only the primary key; no username is required.
+    scalar.db.password=<COSMOS_DB_FOR_NOSQL_KEY>`}
+    </CodeBlock>
+  </TabItem>
+  <TabItem value="cassandra" label="Cassandra">
+    <CodeBlock language="yaml">
+{`${props.valuesKey}:
+  ${props.valuesKey}Properties: |
+    scalar.db.storage=cassandra
+    scalar.db.contact_points=<COMMA_SEPARATED_CONTACT_POINTS>
+    scalar.db.username=<USERNAME>
+    scalar.db.password=<PASSWORD>`}
+    </CodeBlock>
+  </TabItem>
+</Tabs>

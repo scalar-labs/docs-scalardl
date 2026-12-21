@@ -1,0 +1,17 @@
+Previously, Envoy was recommended as a gRPC load balancer, but due to performance concerns, it is no longer recommended. To keep backward compatibility, the default value is enabled, but setting Envoy to disabled is recommended as follows:
+
+```yaml
+envoy:
+  enabled: false
+```
+
+:::note
+
+If you have special reasons to use Envoy, you can enable it by setting `envoy.enabled=true`.
+
+```yaml
+envoy:
+  enabled: true
+```
+
+:::
