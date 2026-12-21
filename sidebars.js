@@ -303,7 +303,7 @@ const sidebars = {
         {
           type: 'doc',
           id: 'deploy-scalardl',
-          label: 'Deploy ScalarDL',
+          label: 'Deploy ScalarDL [NEW]',
         },
         {
           type: 'category',
