@@ -320,6 +320,9 @@ const sidebars = {
               label: 'ScalarDL Ledger and Auditor by Using a Helm Chart',
             },
           ]
+          type: 'doc',
+          id: 'deploy-scalardl',
+          label: 'Deploy ScalarDL',
         },
         {
           type: 'category',
