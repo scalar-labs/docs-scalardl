@@ -301,25 +301,6 @@ const sidebars = {
       },
       items: [
         {
-          type: 'category',
-          label: 'In Your Local Environment',
-          collapsible: true,
-          link: {
-            type: 'doc',
-            id: 'deploy-local-environment-overview',
-          },
-          items: [
-            {
-              type: 'doc',
-              id: 'helm-charts/getting-started-scalardl-ledger',
-              label: 'ScalarDL Ledger by Using a Helm Chart',
-            },
-            {
-              type: 'doc',
-              id: 'helm-charts/getting-started-scalardl-auditor',
-              label: 'ScalarDL Ledger and Auditor by Using a Helm Chart',
-            },
-          ]
           type: 'doc',
           id: 'deploy-scalardl',
           label: 'Deploy ScalarDL',
@@ -383,21 +364,6 @@ const sidebars = {
               items: [
                 {
                   type: 'doc',
-                  id: 'helm-charts/getting-started-scalar-helm-charts',
-                  label: 'Use Scalar Helm Charts',
-                },
-                {
-                  type: 'doc',
-                  id: 'helm-charts/getting-started-scalardl-auditor-tls',
-                  label: 'ScalarDL Ledger and Auditor with TLS by Using a Helm Chart',
-                },
-                {
-                  type: 'doc',
-                  id: 'helm-charts/getting-started-scalardl-auditor-tls-cert-manager',
-                  label: 'ScalarDL Ledger and Auditor with TLS by Using cert-manager and a Helm Chart',
-                },
-                {
-                  type: 'doc',
                   id: 'ca/caserver-getting-started',
                   label: 'Start CA Server with CFSSL',
                 },
@@ -405,12 +371,7 @@ const sidebars = {
                   type: 'doc',
                   id: 'helm-charts/getting-started-monitoring',
                   label: 'Prometheus Operator for Monitoring by Using a Helm Chart',
-                },
-                {
-                  type: 'doc',
-                  id: 'helm-charts/getting-started-logging',
-                  label: 'Loki Stack for Logging by Using a Helm Chart',
-                },
+                }
               ]
             },
             {
@@ -472,16 +433,6 @@ const sidebars = {
                   id: 'scalar-kubernetes/CreateBastionServer',
                   label: 'Create a Bastion Server',
                 },
-                {
-                  type: 'doc',
-                  id: 'helm-charts/how-to-deploy-scalardl-ledger',
-                  label: 'Deploy ScalarDL Ledger',
-                },
-                {
-                  type: 'doc',
-                  id: 'helm-charts/how-to-deploy-scalardl-auditor',
-                  label: 'Deploy ScalarDL Auditor',
-                },
               ]
             },
             {
@@ -533,11 +484,6 @@ const sidebars = {
                   type: 'doc',
                   id: 'helm-charts/mount-files-or-volumes-on-scalar-pods',
                   label: 'Mount Files or Volumes on ScalarDL Pods',
-                },
-                {
-                  type: 'doc',
-                  id: 'helm-charts/use-secret-for-credentials',
-                  label: 'Use Secret Resources',
                 },
               ],
             },
