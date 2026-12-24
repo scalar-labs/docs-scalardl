@@ -231,6 +231,11 @@ const sidebars = {
             },
             {
               type: 'doc',
+              id: 'migrate-deployment-to-namespace',
+              label: 'Migrate an Existing Deployment to a Namespace of Another Deployment [NEW]',
+            },
+            {
+              type: 'doc',
               id: 'purge-residual-transaction-state',
               label: 'Purge the Residual Transaction State',
             },
@@ -860,6 +865,11 @@ const sidebars = {
               type: 'doc',
               id: 'access-namespaces-in-a-restricted-manner',
               label: '名前空間に制限付きでアクセス',
+            },
+            {
+              type: 'doc',
+              id: 'migrate-deployment-to-namespace',
+              label: '既存のデプロイを別のデプロイの名前空間に移行 [NEW]',
             },
             {
               type: 'doc',
