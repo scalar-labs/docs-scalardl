@@ -232,7 +232,7 @@ const sidebars = {
             {
               type: 'doc',
               id: 'purge-residual-transaction-state',
-              label: 'Purge the Residual Transaction State [NEW]',
+              label: 'Purge the Residual Transaction State',
             },
             {
               type: 'doc',
@@ -303,7 +303,7 @@ const sidebars = {
         {
           type: 'doc',
           id: 'deploy-scalardl',
-          label: 'Deploy ScalarDL [NEW]',
+          label: 'Deploy ScalarDL',
         },
         {
           type: 'category',
@@ -345,7 +345,7 @@ const sidebars = {
             {
               type: 'doc',
               id: 'network-requirements',
-              label: 'Network Requirements [NEW]',
+              label: 'Network Requirements',
             },
             {
               type: 'doc',
@@ -864,7 +864,7 @@ const sidebars = {
             {
               type: 'doc',
               id: 'purge-residual-transaction-state',
-              label: '残留トランザクション状態をパージ [NEW]',
+              label: '残留トランザクション状態をパージ',
             },
             {
               type: 'doc',
@@ -993,7 +993,7 @@ const sidebars = {
             {
               type: 'doc',
               id: 'network-requirements',
-              label: 'ネットワーク要件 [NEW]'
+              label: 'ネットワーク要件'
             },
             {
               type: 'doc',
