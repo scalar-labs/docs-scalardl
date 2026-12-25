@@ -1,0 +1,92 @@
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import CodeBlock from '@theme/CodeBlock';
+
+<Tabs groupId="operations" queryString>
+  <TabItem value="deploy" label="Deploy" default>
+  1. If this is the first time to deploy {props.productName}, you need to create a schema for {props.productName} in the backend database before you deploy {props.productName}.
+
+      <CodeBlock language="console">
+      {`helm install schema-loading-${props.schemaType} scalar-labs/schema-loading \\
+       -f /path/to/your/scalardl-${props.schemaType}-schema-loader.yaml \\
+       -n <KUBERNETES_NAMESPACE${props.namespaceSuffix}> \\
+       --version <CHART_VERSION>`}
+      </CodeBlock>
+
+      :::note
+
+      After ScalarDL Schema Loader has successfully created the schema, you can uninstall it.
+
+      You can see whether Schema Loader succeeded or not by checking the pod status by running the `kubectl get pod` command.
+
+      <CodeBlock language="console">{`kubectl get pod -n <KUBERNETES_NAMESPACE${props.namespaceSuffix}>`}</CodeBlock>
+
+      For example, you can see the following status:
+
+      <CodeBlock language="console">{`$ kubectl get pod -n <KUBERNETES_NAMESPACE${props.namespaceSuffix}>
+      NAME                           READY   STATUS      RESTARTS   AGE
+      schema-loading-${props.schemaType}-xxxxx    0/1     Completed   0          4m21s`}</CodeBlock>
+
+      If the status is `Completed`, you can uninstall Schema Loader by using the `helm uninstall` command.
+
+      <CodeBlock language="console">{`helm uninstall schema-loading-${props.schemaType} -n <KUBERNETES_NAMESPACE${props.namespaceSuffix}>`}</CodeBlock>
+
+      :::
+
+  1. Deploy {props.productName} by using the `helm install` command as follows:
+
+      <CodeBlock language="console">
+      {`helm install <RELEASE_NAME> scalar-labs/${props.helmChartName} \\
+       -f /path/to/your/${props.valuesFileName}.yaml \\
+       -n <KUBERNETES_NAMESPACE${props.namespaceSuffix}> \\
+       --version <CHART_VERSION>`}
+      </CodeBlock>
+
+      :::note
+
+      - Change `<RELEASE_NAME>` to the arbitrary (unique) name of your deployment.
+      - For the `-n` option, change <code>\<KUBERNETES_NAMESPACE{props.namespaceSuffix}\></code> to the name of the Kubernetes namespace that you want to deploy {props.productName} to.
+      - For the `--version` option, change `<CHART_VERSION>` to the version that you noted in the previous step.
+
+      :::
+  </TabItem>
+  <TabItem value="upgrade" label="Upgrade">
+  Upgrade the existing deployment of {props.productName} by using the `helm upgrade` command as follows:
+
+  <CodeBlock language="console">
+  {`helm upgrade <RELEASE_NAME> scalar-labs/${props.helmChartName} \\
+    -f /path/to/your/${props.valuesFileName}.yaml \\
+    -n <KUBERNETES_NAMESPACE${props.namespaceSuffix}> \\
+    --version <CHART_VERSION>`}
+  </CodeBlock>
+
+  :::note
+
+  - Change `<RELEASE_NAME>` to the arbitrary (unique) name of the deployment that you want to upgrade.
+  - For the `-n` option, change <code>\<KUBERNETES_NAMESPACE{props.namespaceSuffix}\></code> to the name of the Kubernetes namespace that you want to upgrade {props.productName} of.
+  - For the `--version` option, change `<CHART_VERSION>` to the version that you noted in the previous step.
+
+  :::
+
+  :::important
+
+  Downgrading the version of {props.productName} is not supported. When specifying a version number, you can do only the following:
+
+  - Specify the same version as the existing deployment. For example, you might do this when updating configurations.
+  - Specify a version that is greater than the existing deployment. For example, you might do this when upgrading the version of {props.productName}.
+
+  :::
+  </TabItem>
+  <TabItem value="uninstall" label="Uninstall">
+  Uninstall the existing deployment of {props.productName} by using the `helm uninstall` command as follows:
+
+  <CodeBlock language="console">{`helm uninstall <RELEASE_NAME> -n <KUBERNETES_NAMESPACE${props.namespaceSuffix}>`}</CodeBlock>
+
+  :::note
+
+  - Change `<RELEASE_NAME>` to the arbitrary (unique) name of the deployment that you want to uninstall.
+  - For the `-n` option, change <code>\<KUBERNETES_NAMESPACE{props.namespaceSuffix}\></code> to the name of the Kubernetes namespace that you want to uninstall {props.productName} of.
+
+  :::
+  </TabItem>
+</Tabs>

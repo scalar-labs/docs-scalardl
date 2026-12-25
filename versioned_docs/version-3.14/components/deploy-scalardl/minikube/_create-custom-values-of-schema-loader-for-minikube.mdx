@@ -1,0 +1,22 @@
+import CodeBlock from '@theme/CodeBlock';
+
+Create a custom values file <code>scalardl-{props.schemaType}-schema-loader.yaml</code>.
+
+<CodeBlock language="yaml">
+{`schemaLoading:
+  schemaType: "${props.schemaType}"
+  databaseProperties: |
+    scalar.db.storage=jdbc
+    scalar.db.contact_points=jdbc:postgresql://postgresql-${props.postgresqlReleaseName}:5432/postgres
+    scalar.db.username=\$\{env:SCALAR_DB_POSTGRES_USERNAME\}
+    scalar.db.password=\$\{env:SCALAR_DB_POSTGRES_PASSWORD\}
+  secretName: "scalardl-${props.schemaType}-credentials"`}
+</CodeBlock>
+
+:::note
+
+- You need to set `schemaLoading.databaseProperties` to the same database configurations as {props.productName} that you set in the previous step **database configurations**.
+- You need to set `schemaLoading.secretName` to the same name of the secret in the <code>{props.valuesFileName}.yaml</code> file in the previous step.
+- In a later step, you will need to create a Kubernetes secret named <code>scalardl-{props.schemaType}-credentials</code>.
+
+:::

@@ -295,12 +295,6 @@ scalardl list-contracts --properties client.properties --contract-id StateUpdate
 
 ## `create-namespace`
 
-:::warning
-
-名前空間機能は現在パブリックプレビュー中です。この機能と関連ドキュメントは変更される可能性があります。
-
-:::
-
 名前空間を作成します。名前空間名は英字で始まり、英数字とアンダースコアのみを含むことができます (パターン: `[a-zA-Z][a-zA-Z0-9_]*`)。デフォルトの名前空間である `default` は予約されており、作成または削除することはできません。
 
 ### オプション
@@ -309,22 +303,31 @@ scalardl list-contracts --properties client.properties --contract-id StateUpdate
 |:---------------------------|:--------------------------|
 | `--config`, `--properties` | プロパティ形式の設定ファイル。 |
 | `--namespace`              | 作成する名前空間の名前。      |
+| `--for-import`             | 別の ScalarDL デプロイからインポートするデータを保持する名前空間として作成するフラグ。名前空間にその印を付けるだけで、データのインポートは行いません。 |
 
 [共通ユーティリティオプション](#共通ユーティリティオプション)も利用可能です。
 
+:::note
+
+`--for-import` オプションを指定して作成した名前空間が存在する間は、`default` 名前空間での Contract の実行が拒否されます。このオプションは、別の ScalarDL デプロイのデータを名前空間に移行する場合にのみ使用してください。詳細については、[既存のデプロイを別のデプロイの名前空間に移行する](migrate-deployment-to-namespace.mdx)を参照してください。
+
+:::
+
 ### 例
+
+名前空間を作成します。
 
 ```console
 scalardl create-namespace --properties client.properties --namespace my_namespace
 ```
 
+別の ScalarDL デプロイからインポートするデータを保持する名前空間を作成します。
+
+```console
+scalardl create-namespace --properties client.properties --namespace my_namespace --for-import
+```
+
 ## `list-namespaces`
-
-:::warning
-
-名前空間機能は現在パブリックプレビュー中です。この機能と関連ドキュメントは変更される可能性があります。
-
-:::
 
 名前空間を一覧表示します。
 
@@ -352,12 +355,6 @@ scalardl list-namespaces --properties client.properties --pattern my_
 ```
 
 ## `drop-namespace`
-
-:::warning
-
-名前空間機能は現在パブリックプレビュー中です。この機能と関連ドキュメントは変更される可能性があります。
-
-:::
 
 名前空間を削除します。このコマンドは、確認のために名前空間名を入力する必要があります。
 

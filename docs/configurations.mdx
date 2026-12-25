@@ -61,6 +61,12 @@ This configuration is deprecated and will be deleted in release 5.0.0 since Ledg
 - **Description:** The authentication method for clients and Ledger servers. `digital-signature` or `hmac` can be specified.
 - **Default value:** `digital-signature` (Optional)
 
+### `default_namespace_contract_execution.enabled`
+
+- **Field:** `scalar.dl.ledger.default_namespace_contract_execution.enabled`
+- **Description:** A flag to allow Contract execution in the `default` namespace. While this is set to `false`, Ledger rejects requests for Contract execution in the `default` namespace. Other requests in the `default` namespace, such as registering certificates, secrets, Contracts, and Functions, are not affected. Regardless of this setting, Ledger rejects such requests while a namespace created with the `--for-import` option exists. Creating or dropping such a namespace is reflected within one minute. For details, see [Migrate an Existing Deployment to a Namespace](migrate-deployment-to-namespace.mdx).
+- **Default value:** `true` (Optional)
+
 ### `direct_asset_access.enabled`
 
 - **Field:** `scalar.dl.ledger.direct_asset_access.enabled`
@@ -244,6 +250,12 @@ This configuration is deprecated and will be deleted in release 5.0.0 since Ledg
 This configuration is deprecated and will be deleted in release 5.0.0 since Ledger-Auditor authentication will use HMAC only. For more details about authentication, see the [ScalarDL Authentication Guide](./authentication.mdx).
 
 :::
+
+### `default_namespace_contract_execution.enabled`
+
+- **Field:** `scalar.dl.auditor.default_namespace_contract_execution.enabled`
+- **Description:** A flag to allow Contract execution in the `default` namespace. While this is set to `false`, Auditor rejects requests for ordering and validating Contract execution in the `default` namespace. Other requests in the `default` namespace, such as registering certificates, secrets, and Contracts, are not affected. Regardless of this setting, Auditor rejects such requests while a namespace created with the `--for-import` option exists. Creating or dropping such a namespace is reflected within one minute. For details, see [Migrate an Existing Deployment to a Namespace](migrate-deployment-to-namespace.mdx).
+- **Default value:** `true` (Optional)
 
 ### `grpc.deadline_duration_millis`
 

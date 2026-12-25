@@ -64,6 +64,12 @@ Ledger サーバーでは、サービスポート設定、認証設定、TLS 設
 - **説明:** クライアントと Ledger サーバーの認証方法。`digital-signature` または `hmac` を指定できます。
 - **デフォルト値:** `digital-signature` (オプション)
 
+### `default_namespace_contract_execution.enabled`
+
+- **フィールド:** `scalar.dl.ledger.default_namespace_contract_execution.enabled`
+- **説明:** `default` 名前空間での Contract の実行を許可するフラグ。これが `false` に設定されている間、Ledger は `default` 名前空間での Contract の実行リクエストを拒否します。証明書、シークレット、Contract、Function の登録など、`default` 名前空間でのその他のリクエストは影響を受けません。この設定にかかわらず、`--for-import` オプションを指定して作成した名前空間が存在する間は、Ledger はそのようなリクエストを拒否します。そのような名前空間の作成と削除は、1分以内に反映されます。詳細については、[既存のデプロイを名前空間に移行する](migrate-deployment-to-namespace.mdx)を参照してください。
+- **デフォルト値:** `true` (オプション)
+
 ### `direct_asset_access.enabled`
 
 - **フィールド:** `scalar.dl.ledger.direct_asset_access.enabled`
@@ -247,6 +253,12 @@ Auditor サーバーでは、サービスポート設定、認証設定、TLS �
 この設定は非推奨であり、Ledger-Auditor 認証が HMAC のみを使用するようになるため、リリース 5.0.0 で削除されます。認証の詳細については、[ScalarDL 認証ガイド](./authentication.mdx)を参照してください。
 
 :::
+
+### `default_namespace_contract_execution.enabled`
+
+- **フィールド:** `scalar.dl.auditor.default_namespace_contract_execution.enabled`
+- **説明:** `default` 名前空間での Contract の実行を許可するフラグ。これが `false` に設定されている間、Auditor は `default` 名前空間での Contract の実行の順序付けと検証のリクエストを拒否します。証明書、シークレット、Contract の登録など、`default` 名前空間でのその他のリクエストは影響を受けません。この設定にかかわらず、`--for-import` オプションを指定して作成した名前空間が存在する間は、Auditor はそのようなリクエストを拒否します。そのような名前空間の作成と削除は、1分以内に反映されます。詳細については、[既存のデプロイを名前空間に移行する](migrate-deployment-to-namespace.mdx)を参照してください。
+- **デフォルト値:** `true` (オプション)
 
 ### `grpc.deadline_duration_millis`
 

@@ -238,6 +238,20 @@ Transaction state purge is disabled.
 Set 'scalar.dl.auditor.transaction_state_purge.enabled' to true in the Auditor configuration (for example, auditor.properties) and restart Auditor to allow purge.
 ```
 
+### `DL-AUDITOR-407003`
+
+**メッセージ**
+
+```markdown
+Executing a contract in the default namespace is not supported in this configuration.
+```
+
+**対処法**
+
+```markdown
+Execute the contract in a non-default namespace. Contract execution in the default namespace is not supported when 'scalar.dl.auditor.default_namespace_contract_execution.enabled' is false in the Auditor configuration or when a namespace created for import exists.
+```
+
 ### `DL-AUDITOR-409001`
 
 **メッセージ**

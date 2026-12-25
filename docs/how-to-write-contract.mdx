@@ -199,12 +199,6 @@ public class StateUpdater extends JacksonBasedContract {
 
 ### Manage assets with a namespace
 
-:::warning
-
-The namespace feature is currently in Public Preview. The feature and related documentation are subject to change.
-
-:::
-
 By default, Contracts read and write assets in the pre-configured default namespace, but you can create other namespaces and manage assets in each namespace. For details on how to create namespaces, see [ScalarDL Client Command Reference](scalardl-command-reference.mdx).
 
 The following shows an example of a namespace-aware `StateUpdaterReader` Contract. The `get` and `put` APIs can access a specific namespace by specifying the namespace. When using the `scan` API, you can specify the namespace in the <JavadocLink packageName="scalardl-java-client-sdk" path="com/scalar/dl/ledger/database" className="AssetFilter" /> class.

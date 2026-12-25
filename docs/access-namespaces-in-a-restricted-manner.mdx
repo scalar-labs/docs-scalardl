@@ -9,12 +9,6 @@ import StartupLedger from './components/_getting-started-startup-ledger.mdx';
 
 # Access Namespaces in a Restricted Manner
 
-:::warning
-
-The namespace feature is currently in Public Preview. The feature and related documentation are subject to change.
-
-:::
-
 This document explains how to set up namespaces and access them in a restricted manner in a multi-tenant deployment of ScalarDL.
 
 ## What is restricted access to namespaces?
@@ -95,6 +89,12 @@ As an administrator, create a namespace for the tenant by running the following 
 ```console
 client/bin/scalardl create-namespace --properties admin.properties --namespace tenant_a
 ```
+
+:::note
+
+If you migrate the data of an existing ScalarDL deployment that has been operated on its own to a tenant namespace, the procedure is different. For details, see [Migrate an Existing Deployment to a Namespace of Another Deployment](migrate-deployment-to-namespace.mdx).
+
+:::
 
 ### Register tenant credentials
 
@@ -211,4 +211,5 @@ To interact with ScalarDL components in your Java applications, see the followin
 To learn more about namespaces and how to manage them, see the following:
 
 - [Manage Namespaces](manage-namespaces.mdx)
+- [Migrate an Existing Deployment to a Namespace of Another Deployment](migrate-deployment-to-namespace.mdx)
 - [ScalarDL Client Command Reference](scalardl-command-reference.mdx)

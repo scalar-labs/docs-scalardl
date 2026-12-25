@@ -1,0 +1,12 @@
+import CheckYourDeploymentPod from './_check-your-deployment-pod.mdx';
+import CheckYourDeploymentService from './_check-your-deployment-service.mdx';
+
+After deploying or upgrading {props.productName}, you should check the following points:
+
+1. Check if the pod status is `Running`, replacing the contents in the angle brackets as described.
+
+    <CheckYourDeploymentPod podName={props.podName} namespaceSuffix={props.namespaceSuffix} />
+
+1. Check if the service is exposed, replacing the contents in the angle brackets as described.
+
+    <CheckYourDeploymentService serviceName={props.serviceName} valuesKey={props.valuesKey} namespaceSuffix={props.namespaceSuffix} portFirstDigit={props.portFirstDigit} />

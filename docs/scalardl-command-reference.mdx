@@ -291,12 +291,6 @@ scalardl list-contracts --properties client.properties --contract-id StateUpdate
 
 ## `create-namespace`
 
-:::warning
-
-The namespace feature is currently in Public Preview. The feature and related documentation are subject to change.
-
-:::
-
 Create a namespace. A namespace name must start with an alphabetic character and can only contain alphanumeric characters and underscores (pattern: `[a-zA-Z][a-zA-Z0-9_]*`). The default namespace `default` is reserved and cannot be created or dropped.
 
 ### Options
@@ -305,22 +299,31 @@ Create a namespace. A namespace name must start with an alphabetic character and
 |:---------------------------|:-------------------------------------------|
 | `--config`, `--properties` | A configuration file in properties format. |
 | `--namespace`              | A name for the namespace that will be created.                |
+| `--for-import`             | A flag to create the namespace as one that holds data imported from another ScalarDL deployment. The flag only marks the namespace as such and does not import any data. |
 
 [Common utility options](#common-utility-options) are also available.
 
+:::note
+
+While a namespace created with the `--for-import` option exists, Contract execution in the `default` namespace is rejected. Use this option only when you migrate the data of another ScalarDL deployment to a namespace. For details, see [Migrate an Existing Deployment to a Namespace of Another Deployment](migrate-deployment-to-namespace.mdx).
+
+:::
+
 ### Examples
+
+Create a namespace.
 
 ```console
 scalardl create-namespace --properties client.properties --namespace my_namespace
 ```
 
+Create a namespace that holds data imported from another ScalarDL deployment.
+
+```console
+scalardl create-namespace --properties client.properties --namespace my_namespace --for-import
+```
+
 ## `list-namespaces`
-
-:::warning
-
-The namespace feature is currently in Public Preview. The feature and related documentation are subject to change.
-
-:::
 
 List namespaces.
 
@@ -348,12 +351,6 @@ scalardl list-namespaces --properties client.properties --pattern my_
 ```
 
 ## `drop-namespace`
-
-:::warning
-
-The namespace feature is currently in Public Preview. The feature and related documentation are subject to change.
-
-:::
 
 Drop a namespace. This command requires confirmation by typing the namespace name.
 

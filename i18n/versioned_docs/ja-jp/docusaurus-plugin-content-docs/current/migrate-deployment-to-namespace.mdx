@@ -1,0 +1,92 @@
+---
+tags:
+  - Enterprise
+displayed_sidebar: docsJapanese
+---
+
+# 既存のデプロイを別のデプロイの名前空間に移行する
+
+import TranslationBanner from '/src/components/_translation-ja-jp.mdx';
+
+<TranslationBanner />
+
+このドキュメントでは、単独で運用してきた ScalarDL のデプロイ (Ledger と Auditor の組) を、別の ScalarDL デプロイの名前空間に移行する方法の概要について説明します。移行元のデプロイが `default` 名前空間に蓄積してきたアセット、資格情報、Contract、Function は、移行先のデプロイに作成したテナント用の名前空間に移行されます。移行後、アプリケーションは移行前と同じ資格情報と Contract を使用して、その名前空間で動作を継続できます。
+
+:::info
+
+この移行は、特定の構成の ScalarDL デプロイでのみサポートされています。移行を検討している場合は、[サポートにお問い合わせ](https://www.scalar-labs.com/support)ください。
+
+:::
+
+## 移行の仕組み
+
+ScalarDL は、名前空間ごとに、アセット、資格情報、Contract、Function を格納するテーブルをバックエンドデータベース上に個別に作成します。移行では、移行元のデプロイの `default` 名前空間のテーブルを、移行先のデプロイに作成したテナント用の名前空間 (例: `tenant_a`) のテーブルへ、バックエンドデータベースの機能を使用してコピーします。
+
+ScalarDL の改ざん検知は名前空間の名前に依存しないため、データを変換する必要はありません。ただし、移行元に未完了のトランザクションや未解放のロックが残っていない状態でコピーする必要があります。そのため、移行はアプリケーションを停止して行います。
+
+移行は、移行元のデプロイごとに次の流れで行います。
+
+1. 移行先のデプロイを準備します。
+2. 移行先のデプロイに、`--for-import` オプションを指定した [`create-namespace`](scalardl-command-reference.mdx#create-namespace) コマンドでテナント用の名前空間を作成します。
+3. 移行元のアプリケーションを停止し、cleanup tool を使用して、移行元に未完了のトランザクションと未解放のロックが残っていない状態にします。
+4. 移行元のテーブルを移行先の名前空間のテーブルにコピーし、レコード数が一致することを確認します。
+5. アプリケーションの接続先を移行先のデプロイに変更し、クライアント設定の `scalar.dl.client.context.namespace` にテナント用の名前空間を指定します。
+
+詳細な手順については、[ScalarDL Cleanup Tool の移行ガイド](https://github.com/scalar-labs/scalardl-tools/blob/master/scalardl-cleanup/docs/migrate-to-namespaces.md)を参照してください。
+
+### 移行されるデータ
+
+次の表は、移行されるデータと移行されないデータを示しています。
+
+| データ                                                                                                        | 移行     | 説明                                                                              |
+|:-------------------------------------------------------------------------------------------------------------|:--------|:----------------------------------------------------------------------------------|
+| アセット、資格情報、Contract、Function                                                                           | される   | ScalarDL が作成したテーブルを、バックエンドデータベースの機能を使用してコピーします。                 |
+| Function やアプリケーションが読み書きする ScalarDB のテーブル | される   | ScalarDL が作成したテーブルではないため、ScalarDB Data Loader を使用してコピーします。       |
+| [残留トランザクション状態](purge-residual-transaction-state.mdx) (Coordinator state レコードと request proof) | されない | 未完了のトランザクションと未解放のロックが残っていなければ、移行先で参照されないためです。     |
+
+## 前提条件と制限事項
+
+移行を開始する前に、以下が満たされていることを確認してください。
+
+- 移行元と移行先の両方で、アプリケーションを Ledger と Auditor を通じて実行していること。Ledger のみの構成の移行はサポートされていません。
+- 移行元と移行先の両方で、ScalarDL が作成するテーブルのバックエンドデータベースとして Azure Cosmos DB for NoSQL を使用していること。Function やアプリケーションが読み書きする ScalarDB のテーブルは、移行元と同じ種類のデータベースに移行します。
+- 移行元と移行先の両方のデプロイが ScalarDL 3.15.0 以降で動作していること。cleanup tool も 3.15.0 以降を使用します。
+- 移行元が cleanup tool の制限事項を満たしていること。詳細については、[ScalarDL Cleanup Tool の README](https://github.com/scalar-labs/scalardl-tools/blob/master/scalardl-cleanup/README.md#limitations) を参照してください。
+- 移行元のアプリケーションを停止できる計画停止の時間を確保できること。停止中に行う cleanup tool の実行とデータのコピーには、データ量に応じた時間がかかります。
+- HMAC 認証を使用している場合、移行元の Ledger と Auditor の `authentication.hmac.cipher_key` が、それぞれ移行先の Ledger と Auditor のものと同じであること。シークレットはこの鍵で暗号化されて格納されているため、鍵が異なると移行先で復号できません。
+- 移行先のデプロイで、`default` 名前空間での Contract の実行を使用していないこと。`--for-import` オプションを指定して名前空間を作成すると、移行先のデプロイは `default` 名前空間での Contract の実行を拒否するようになります。詳細については、[移行後の注意事項](#移行後の注意事項)を参照してください。
+- 移行する Contract が、名前空間を指定するインターフェースで `default` 名前空間を指定していないこと。移行後の Contract はテナント用の名前空間で実行されるため、他の名前空間のアセットにはアクセスできません。該当する Contract は、修正して登録し直す必要があります。
+- 移行する Function が、移行先でアクセスできる ScalarDB の名前空間のみにアクセスすること。詳細については、[Function に関する注意事項](#function-に関する注意事項)を参照してください。
+
+また、既存のデプロイを移行先として使用する場合は、`--for-import` オプションを使用する前に、Ledger と Auditor の両方で、[ScalarDL Schema Loader](schema-loader.mdx) を `--alter` オプションを指定して実行し、スキーマを更新する必要があります。ScalarDL 3.15.0 以降の Schema Loader で作成したスキーマでは、この作業は不要です。
+
+### Function に関する注意事項
+
+テナント用の名前空間に登録された Function がアクセスできるのは、その名前空間と同じ名前の ScalarDB の名前空間 (例: `tenant_a`) か、その名前にアンダースコアが続く名前で始まる ScalarDB の名前空間 (例: `tenant_a_app`) のみです。そのため、Function が読み書きする ScalarDB のテーブルは、移行先ではこの規則に合う名前の名前空間に配置します。
+
+移行元の Function が、移行先でアクセスできない ScalarDB の名前空間 (例: `app`) を指定している場合、または名前空間を指定せずに ScalarDB のデフォルトの名前空間 (`scalar.db.default_namespace_name`) に依存している場合、その Function は移行先でそのままでは動作しません。移行する Function がこれに該当するかどうかを事前に確認してください。
+
+該当する場合は、移行先で動作するように Function を修正し、テーブルをコピーする前に移行元に登録し直すことをお勧めします。修正後の Function がそのまま移行されるため、移行先での作業は不要です。修正には、たとえば次の方法があります。
+
+- **移行元と移行先の両方で動作するようにする:** たとえば、アクセスする ScalarDB の名前空間の名前を Function の引数で受け取るようにします。この Function は、アプリケーションを停止する前に登録できます。
+- **移行先の ScalarDB の名前空間を指定する:** この Function は移行元では動作しないため、アプリケーションを停止した後、テーブルをコピーする前に登録します。
+
+テーブルをコピーした後に、移行先のテナント用の名前空間に Function を登録し直すこともできますが、お勧めしません。`default` 以外の名前空間への Function の登録は非特権ポートを通じて行われるため、移行先の Ledger で `scalar.dl.ledger.function.non_privileged_port_registration.enabled` と `scalar.dl.ledger.function.non_privileged_port_registration.overwrite.enabled` を `true` に設定する必要があります。詳細については、[名前空間に制限付きでアクセスする](access-namespaces-in-a-restricted-manner.mdx)を参照してください。
+
+## 移行後の注意事項
+
+移行後のデプロイでは、以下の点に注意してください。
+
+- `--for-import` オプションを指定して作成した名前空間が1つでも存在する間は、`default` 名前空間での Contract の実行が拒否されます。`default` 名前空間に登録された Contract は任意の名前空間のアセットにアクセスできるため、移行したデータと区別できないアセットがテナント用の名前空間に書き込まれることを防ぐ必要があるためです。
+- 上記に加えて、移行先の Ledger と Auditor の設定で [`default_namespace_contract_execution.enabled`](configurations.mdx#default_namespace_contract_executionenabled) を `false` に設定することをお勧めします。
+- 資格情報と Contract はデータとともに移行されるため、クライアントの鍵と証明書はそのまま使用でき、Contract を登録し直す必要もありません。
+
+## 参照
+
+移行に関連する機能の詳細については、以下を参照してください。
+
+- [名前空間を管理する](manage-namespaces.mdx)
+- [名前空間に制限付きでアクセスする](access-namespaces-in-a-restricted-manner.mdx)
+- [残留トランザクション状態をパージする](purge-residual-transaction-state.mdx)
+- [ScalarDL の設定](configurations.mdx)
+- [ScalarDL クライアントコマンドリファレンス](scalardl-command-reference.mdx)

@@ -13,12 +13,6 @@ import TranslationBanner from '/src/components/_translation-ja-jp.mdx';
 
 <TranslationBanner />
 
-:::warning
-
-名前空間機能は現在パブリックプレビューです。この機能と関連ドキュメントは変更される可能性があります。
-
-:::
-
 このドキュメントでは、ScalarDL のマルチテナント環境において、名前空間を制限付きで設定およびアクセスする方法について説明します。
 
 ## 名前空間への制限アクセスとは？
@@ -99,6 +93,12 @@ EOF
 ```console
 client/bin/scalardl create-namespace --properties admin.properties --namespace tenant_a
 ```
+
+:::note
+
+単独で運用してきた既存の ScalarDL デプロイのデータをテナント名前空間に移行する場合は、手順が異なります。詳細については、[既存のデプロイを別のデプロイの名前空間に移行する](migrate-deployment-to-namespace.mdx)を参照してください。
+
+:::
 
 ### テナント資格情報を登録する
 
@@ -215,4 +215,5 @@ Java アプリケーションで ScalarDL コンポーネントと対話する�
 名前空間とその管理方法について詳しく学ぶには、以下を参照してください:
 
 - [名前空間を管理する](manage-namespaces.mdx)
+- [既存のデプロイを別のデプロイの名前空間に移行する](migrate-deployment-to-namespace.mdx)
 - [ScalarDL クライアントコマンドリファレンス](scalardl-command-reference.mdx)

@@ -5,56 +5,17 @@ tags:
 displayed_sidebar: docsJapanese
 ---
 
-# ScalarDL 3.14 リリースノート
+# ScalarDL 3.15 リリースノート
 
 import TranslationBanner from '/src/components/_translation-ja-jp.mdx';
 
 <TranslationBanner />
 
-このページには、ScalarDL 3.14 のリリースノートのリストが含まれています。
+このページには、ScalarDL 3.15 のリリースノートのリストが含まれています。
 
-## v3.14.3
+## v3.15.0
 
-**発売日:** 2026年11月25日
-
-### まとめ
-
-このリリースには、いくつかのバグ修正と脆弱性修正が含まれています。
-
-### Community と Enterprise editions
-
-#### バグの修正
-
-- ScalarDB を 3.19.4 にアップグレードし、バグ修正を適用しました。 ([#792](https://github.com/scalar-labs/scalardl/pull/792))
-- コンテナイメージの Java バージョンを、[CVE-2026-114938](https://github.com/advisories/GHSA-6g7j-4xh3-xq2q "CVE-2026-114938") (一般に Java4Shell として知られる) を修正した OpenJDK リリースに更新しました。 ([#787](https://github.com/scalar-labs/scalardl/pull/787))
-
-## v3.14.2
-
-**発売日:** 2026年11月12日
-
-### まとめ
-
-このリリースには、いくつかの改善点、バグの修正、および脆弱性の修正が含まれています。詳細な変更については、以下を参照してください。
-
-### Community と Enterprise editions
-
-#### バグの修正
-
-- コンフリクトしたトランザクションによってコミットされていない状態で残されたアセットレコードを、Ledger がリカバリーしない問題を修正しました。 ([#694](https://github.com/scalar-labs/scalardl/pull/694))
-- [CVE-2025-59250](https://github.com/advisories/GHSA-m494-w24q-6f7w "CVE-2025-59250")、[CVE-2026-68497](https://github.com/advisories/GHSA-q4xh-88c3-wmh7 "CVE-2026-68497")、[CVE-2026-78667](https://github.com/advisories/GHSA-f4xw-m386-m277 "CVE-2026-78667")、CVE-2026-78669、[CVE-2026-89407](https://github.com/advisories/GHSA-p6pp-m3f8-5c89 "CVE-2026-89407")、[CVE-2026-89425](https://github.com/advisories/GHSA-7hhh-6rmp-j9qf "CVE-2026-89425")、[CVE-2026-91776](https://github.com/advisories/GHSA-wv8q-qhhj-9h54 "CVE-2026-91776")、[CVE-2026-91777](https://github.com/advisories/GHSA-cxp5-3px4-pw24 "CVE-2026-91777")、[CVE-2026-97031](https://github.com/advisories/GHSA-hq7w-2xrq-wp2j "CVE-2026-97031")、[CVE-2026-102554](https://github.com/advisories/GHSA-xxph-c9ww-hj94 "CVE-2026-102554")、[CVE-2026-111943](https://github.com/advisories/GHIS-6cqv-mx9q-x2j9 "CVE-2026-111943")、[CVE-2026-116587](https://github.com/advisories/GHSA-mgcc-cww5-fp2q "CVE-2026-116587") を修正しました。 ([#727](https://github.com/scalar-labs/scalardl/pull/727))
-- コンテナイメージの Java バージョンを、[CVE-2026-91403](https://github.com/advisories/GHSA-9h75-rf66-wh3r "CVE-2026-91403")、[CVE-2026-114820](https://github.com/advisories/GHSA-255q-pwv4-fjj7 "CVE-2026-114820") (eMudhra CA の侵害) を修正した OpenJDK リリースに更新しました。 ([#730](https://github.com/scalar-labs/scalardl/pull/730))
-- Bouncy Castle を 1.86 にアップグレードし、`jdk15on` アーティファクトはメンテナンスされなくなったため、`bcprov-jdk18on` および `bcpkix-jdk18on` アーティファクトに切り替えました。これにより、[CVE-2023-33201](https://github.com/advisories/GHSA-hr8g-6v94-x4m9 "CVE-2023-33201")、[CVE-2023-33202](https://github.com/advisories/GHSA-wjxj-5m7g-mg7q "CVE-2023-33202")、[CVE-2024-29857](https://github.com/advisories/GHSA-8xfc-gm6g-vgpv "CVE-2024-29857")、[CVE-2024-30171](https://github.com/advisories/GHSA-v435-xc8x-wvr9 "CVE-2024-30171")、[CVE-2024-34447](https://github.com/advisories/GHSA-4h8f-2wvx-gg5w "CVE-2024-34447")、[CVE-2025-8916](https://github.com/advisories/GHSA-4cx2-fc23-5wg6 "CVE-2025-8916")、[CVE-2025-14813](https://github.com/advisories/GHSA-574f-3g2m-x479 "CVE-2025-14813")、[CVE-2026-0636](https://github.com/advisories/GHSA-c3fc-8qff-9hwx "CVE-2026-0636")、[CVE-2026-5588](https://github.com/advisories/GHSA-wg6q-6289-32hp "CVE-2026-5588")、[CVE-2026-5598](https://github.com/advisories/GHSA-p93r-85wp-75v3 "CVE-2026-5598")、[CVE-2026-8763](https://github.com/advisories/GHSA-9pwp-9qqc-pr26 "CVE-2026-8763")、[CVE-2026-13506](https://github.com/advisories/GHSA-qp49-qgx5-5m26 "CVE-2026-13506") が修正されます。 ([#741](https://github.com/scalar-labs/scalardl/pull/741))
-- ScalarDB を 3.19.3 にアップグレードしました。これにより、修正済みバージョンの Netty と Micrometer が ScalarDL に適用され、[CVE-2026-40983](https://github.com/advisories/GHSA-w737-wx49-qj23 "CVE-2026-40983")、[CVE-2026-40984](https://github.com/advisories/GHSA-g3pr-3p32-fp23 "CVE-2026-40984")、[CVE-2026-75595](https://github.com/advisories/GHSA-c4c3-7fpv-j4q5 "CVE-2026-75595") が修正されます。 ([#756](https://github.com/scalar-labs/scalardl/pull/756))
-
-### Enterprise edition
-
-#### 改善点
-
-- Auditor に、Ledger への接続を確認する起動時チェックを追加しました。`scalar.dl.auditor.ledger.startup_check_timeout_secs` (デフォルトでは 240 秒) 以内に Ledger に到達できない場合、Auditor は起動に失敗します。このチェックを無効にするには、プロパティを `0` に設定します。
-
-## v3.14.1
-
-**発売日:** 2026年09月08日
+**発売日:** 2026年12月24日
 
 ### まとめ
 
@@ -62,66 +23,42 @@ import TranslationBanner from '/src/components/_translation-ja-jp.mdx';
 
 :::warning 破壊的変更
 
-**コントラクト実行リクエストのノンスは、正規形式の UUID でなければならなくなりました。** ノンスが正規形式の UUID ではないリクエスト (ハイフンで区切られた `8-4-4-4-12` 形式の 36 文字。16 進数の大文字と小文字の両方を受け付けます) は、拒否されるようになりました。クライアント SDK はこれまで常に UUID ノンスを生成しているため、これはノンス引数を受け取る非推奨の `executeContract` メソッドを通じて独自のノンスを渡すアプリケーションにのみ影響します。該当する場合は、ノンスを渡さずに SDK に生成させるか、渡す値が正規形式の UUID であることを確認してください。 ([#662](https://github.com/scalar-labs/scalardl/pull/662))
-
+- **コントラクト実行リクエストのノンスは、正規形式の UUID でなければならなくなりました。** ノンスが正規形式の UUID ではないリクエスト (ハイフンで区切られた `8-4-4-4-12` 形式の 36 文字。16 進数の大文字と小文字の両方を受け付けます) は、拒否されるようになりました。クライアント SDK はこれまで常に UUID ノンスを生成しているため、これはノンス引数を受け取る非推奨の `executeContract` メソッドを通じて独自のノンスを渡すアプリケーションにのみ影響します。該当する場合は、ノンスを渡さずに SDK に生成させるか、渡す値が正規形式の UUID であることを確認してください。 ([#662](https://github.com/scalar-labs/scalardl/pull/662))
+  
 :::
 
 ### Community と Enterprise editions
 
 #### 改善点
 
-- コントラクト実行リクエストのノンスが正規形式の UUID であることを検証するようにしました。サーバーのエントリポイントで不正な形式のノンスを拒否することで、後続の管理情報が破損することを防ぎます。 ([#662](https://github.com/scalar-labs/scalardl/pull/662))
-- ScalarDB を 3.19.1 にアップグレードしました。 ([#687](https://github.com/scalar-labs/scalardl/pull/687))
+- コントラクト実行リクエストのノンスが正規形式の UUID であることを検証するようにしました。 ([#662](https://github.com/scalar-labs/scalardl/pull/662))
+- Cassandra のレプリケーションファクターや DynamoDB の `no-scaling` などの ScalarDB の作成オプションを、名前空間の作成時に Ledger が作成する名前空間とテーブルに渡すための `scalar.dl.ledger.namespace.creation_options.<name>` を追加しました。 ([#717](https://github.com/scalar-labs/scalardl/pull/717))
+- 特権サービスの名前空間管理 RPC の名前を、`createNamespace`、`dropNamespace`、`listNamespaces` から `CreateNamespace`、`DropNamespace`、`ListNamespaces` に変更しました。サーバーは、古いクライアントからの以前の名前も引き続き受け付けます。 ([#749](https://github.com/scalar-labs/scalardl/pull/749))
+- 別のデプロイからデータをインポートするための名前空間を作成する `--for-import` オプションを、`create-namespace` コマンドに追加しました。 ([#760](https://github.com/scalar-labs/scalardl/pull/760))
+- 別のデプロイのデフォルト名前空間からインポート用に作成した名前空間に移行されたコントラクトを、再登録せずに実行できるようにしました。なお、この移行は ScalarDL Auditor を使用するデプロイでのみサポートされます。 ([#761](https://github.com/scalar-labs/scalardl/pull/761))
+- デフォルト名前空間でのコントラクト実行を無効にする `scalar.dl.ledger.default_namespace_contract_execution.enabled` オプションを追加しました。インポート用に作成した名前空間が存在する間も、デフォルト名前空間でのコントラクト実行は無効になります。 ([#762](https://github.com/scalar-labs/scalardl/pull/762))
 
 #### バグの修正
 
-- [CVE-2026-33818](https://github.com/advisories/GHSA-xc2p-8ggw-6cr5 "CVE-2026-33818")、[CVE-2026-39821](https://github.com/advisories/GHSA-w2q5-6q6x-x959 "CVE-2026-39821")、[CVE-2026-46600](https://github.com/advisories/GHSA-gg3m-vvp2-p2c5 "CVE-2026-46600")、[CVE-2026-56852](https://github.com/advisories/GHSA-jpjm-c3r5-q96r "CVE-2026-56852")、[CVE-2026-56853](https://github.com/advisories/GHSA-xphw-4f88-5f39 "CVE-2026-56853")、[CVE-2026-56858](https://github.com/advisories/GHSA-c974-w86c-vpfw "CVE-2026-56858")、[CVE-2026-56859](https://github.com/advisories/GHSA-76p8-fhrm-vpc7 "CVE-2026-56859")、[CVE-2026-56860](https://github.com/advisories/GHSA-25mv-j2qr-v5jq "CVE-2026-56860")、[CVE-2026-56862](https://github.com/advisories/GHSA-7qch-w8m5-g3h3 "CVE-2026-56862")、[CVE-2026-84304](https://github.com/advisories/GHSA-vp52-pcj8-j9qc "CVE-2026-84304")、および [GHSA-hrxh-6v49-42gf](https://github.com/advisories/GHSA-hrxh-6v49-42gf "GHSA-hrxh-6v49-42gf") の脆弱性を修正しました。 ([#681](https://github.com/scalar-labs/scalardl/pull/681))
+- コンフリクトしたトランザクションによってコミットされていない状態で残されたアセットレコードを、Ledger がリカバリーしない問題を修正しました。 ([#694](https://github.com/scalar-labs/scalardl/pull/694))
+- [CVE-2026-33818](https://github.com/advisories/GHSA-xc2p-8ggw-6cr5 "CVE-2026-33818")、[CVE-2026-39821](https://github.com/advisories/GHSA-w2q5-6q6x-x959 "CVE-2026-39821")、[CVE-2026-46600](https://github.com/advisories/GHSA-gg3m-vvp2-p2c5 "CVE-2026-46600")、[CVE-2026-56852](https://github.com/advisories/GHSA-jpjm-c3r5-q96r "CVE-2026-56852")、[CVE-2026-56853](https://github.com/advisories/GHSA-xphw-4f88-5f39 "CVE-2026-56853")、[CVE-2026-56858](https://github.com/advisories/GHSA-c974-w86c-vpfw "CVE-2026-56858")、[CVE-2026-56859](https://github.com/advisories/GHSA-76p8-fhrm-vpc7 "CVE-2026-56859")、[CVE-2026-56860](https://github.com/advisories/GHSA-25mv-j2qr-v5jq "CVE-2026-56860")、[CVE-2026-56862](https://github.com/advisories/GHSA-7qch-w8m5-g3h3 "CVE-2026-56862")、[CVE-2026-84304](https://github.com/advisories/GHSA-vp52-pcj8-j9qc "CVE-2026-84304")、[GHSA-hrxh-6v49-42gf](https://github.com/advisories/GHSA-hrxh-6v49-42gf "GHSA-hrxh-6v49-42gf")、[GHSA-vp52-pcj8-j9qc](https://github.com/advisories/GHSA-vp52-pcj8-j9qc "GHSA-vp52-pcj8-j9qc") の脆弱性を修正しました。 ([#681](https://github.com/scalar-labs/scalardl/pull/681))
+- [CVE-2025-59250](https://github.com/advisories/GHSA-m494-w24q-6f7w "CVE-2025-59250")、[CVE-2026-78667](https://github.com/advisories/GHSA-f4xw-m386-m277 "CVE-2026-78667")、CVE-2026-78669、[CVE-2026-97031](https://github.com/advisories/GHSA-hq7w-2xrq-wp2j "CVE-2026-97031")、[CVE-2026-102554](https://github.com/advisories/GHSA-xxph-c9ww-hj94 "CVE-2026-102554")、[CVE-2026-111943](https://github.com/advisories/GHIS-6cqv-mx9q-x2j9 "CVE-2026-111943")、[CVE-2026-116587](https://github.com/advisories/GHSA-mgcc-cww5-fp2q "CVE-2026-116587") を修正しました。 ([#726](https://github.com/scalar-labs/scalardl/pull/726))
+- コンテナイメージの Java バージョンを、[CVE-2026-91403](https://github.com/advisories/GHSA-9h75-rf66-wh3r "CVE-2026-91403")、[CVE-2026-114820](https://github.com/advisories/GHSA-255q-pwv4-fjj7 "CVE-2026-114820") (eMudhra CA の侵害) を修正した OpenJDK リリースに更新しました。 ([#730](https://github.com/scalar-labs/scalardl/pull/730))
+- Bouncy Castle を 1.86 にアップグレードし、`jdk15on` アーティファクトはメンテナンスされなくなったため、`bcprov-jdk18on` および `bcpkix-jdk18on` アーティファクトに切り替えました。これにより、[CVE-2023-33201](https://github.com/advisories/GHSA-hr8g-6v94-x4m9 "CVE-2023-33201")、[CVE-2023-33202](https://github.com/advisories/GHSA-wjxj-5m7g-mg7q "CVE-2023-33202")、[CVE-2024-29857](https://github.com/advisories/GHSA-8xfc-gm6g-vgpv "CVE-2024-29857")、[CVE-2024-30171](https://github.com/advisories/GHSA-v435-xc8x-wvr9 "CVE-2024-30171")、[CVE-2024-34447](https://github.com/advisories/GHSA-4h8f-2wvx-gg5w "CVE-2024-34447")、[CVE-2025-8916](https://github.com/advisories/GHSA-4cx2-fc23-5wg6 "CVE-2025-8916")、[CVE-2025-14813](https://github.com/advisories/GHSA-574f-3g2m-x479 "CVE-2025-14813")、[CVE-2026-0636](https://github.com/advisories/GHSA-c3fc-8qff-9hwx "CVE-2026-0636")、[CVE-2026-5588](https://github.com/advisories/GHSA-wg6q-6289-32hp "CVE-2026-5588")、[CVE-2026-5598](https://github.com/advisories/GHSA-p93r-85wp-75v3 "CVE-2026-5598")、[CVE-2026-8763](https://github.com/advisories/GHSA-9pwp-9qqc-pr26 "CVE-2026-8763")、[CVE-2026-13506](https://github.com/advisories/GHSA-qp49-qgx5-5m26 "CVE-2026-13506") が修正されます。 ([#741](https://github.com/scalar-labs/scalardl/pull/741))
+- コンテナイメージの Java バージョンを、[CVE-2026-114938](https://github.com/advisories/GHSA-6g7j-4xh3-xq2q "CVE-2026-114938") (一般に Java4Shell として知られる) を修正した OpenJDK リリースに更新しました。 ([#787](https://github.com/scalar-labs/scalardl/pull/787))
+- コンテナイメージの dockerize を v0.17.1 にアップグレードし、[CVE-2026-97044](https://github.com/advisories/GHSA-h87h-c7mg-j78c "CVE-2026-97044")、[CVE-2026-97048](https://github.com/advisories/GHSA-hg65-mx7r-fc77 "CVE-2026-97048")、[CVE-2026-97049](https://github.com/advisories/GHSA-xrc2-rmr6-rf67 "CVE-2026-97049")、[CVE-2026-97050](https://github.com/advisories/GHSA-wp72-cxwr-jxvj "CVE-2026-97050")、[CVE-2026-97053](https://github.com/advisories/GHSA-cqvg-7mcp-4gwj "CVE-2026-97053") を修正しました。 ([#849](https://github.com/scalar-labs/scalardl/pull/849))
+- コンテナイメージのベースイメージをアップグレードし、[CVE-2026-136270](https://github.com/advisories/GHSA-g874-wh2f-r32g "CVE-2026-136270")、[CVE-2026-150246](https://github.com/advisories/GHSA-8458-33ch-fg2h "CVE-2026-150246") を修正しました。 ([#850](https://github.com/scalar-labs/scalardl/pull/850))
 
 ### Enterprise edition
+
+#### 改善点
+
+- Cassandra のレプリケーションファクターや DynamoDB の `no-scaling` などの ScalarDB の作成オプションを、名前空間の作成時に Auditor が作成する名前空間とテーブルに渡すための `scalar.dl.auditor.namespace.creation_options.<name>` を追加しました。
+- Auditor に、Ledger への接続を確認する起動時チェックを追加しました。`scalar.dl.auditor.ledger.startup_check_timeout_secs` (デフォルトでは 240 秒) 以内に Ledger に到達できない場合、Auditor は起動に失敗します。このチェックを無効にするには、プロパティを `0` に設定します。
+- デフォルト名前空間でのコントラクト実行を無効にする `scalar.dl.auditor.default_namespace_contract_execution.enabled` オプションを追加しました。インポート用に作成した名前空間が存在する間も、デフォルト名前空間でのコントラクト実行は無効になります。
 
 #### バグの修正
 
 - 下位のストレージで条件付き書き込みの失敗が継続する場合に、リードロックリリースの再試行が `StackOverflowError` で失敗したり、待機時間なしで再試行されたりする問題を修正しました。
 - 同時リカバリーによってロックが既にリリースされている場合に、クリーンアップ中のライトロックのリリースで誤解を招く `INCONSISTENT_STATES` エラーがスローされたり、別のトランザクションのライトロックがリリースされたりする問題を修正しました。
 - リードロックのリリースによって、ロック所有者リストとロック数の整合性が失われる問題を修正しました。
-
-## v3.14.0
-
-**発売日:** 2026年08月05日
-
-### まとめ
-
-このリリースでは、トランザクション状態のパージ機能を導入し、残存するトランザクション状態を回収します。また、いくつかの改善点とバグの修正が含まれています。詳細な変更については、以下を参照してください。
-
-### Community と Enterprise editions
-
-#### 機能強化
-
-- トランザクション状態のパージ機能を追加しました。これにより、データベースに残存する Coordinator/トランザクション状態を回収します。トランザクションの完了時、定期的なバックグラウンドスキャン、または新しい `purge-state` CLI コマンドでオンデマンドにパージできます。 ([#552](https://github.com/scalar-labs/scalardl/pull/552), [#555](https://github.com/scalar-labs/scalardl/pull/555), [#564](https://github.com/scalar-labs/scalardl/pull/564), [#579](https://github.com/scalar-labs/scalardl/pull/579), [#583](https://github.com/scalar-labs/scalardl/pull/583), [#623](https://github.com/scalar-labs/scalardl/pull/623))
-
-#### 改善点
-
-- ScalarDL クリーンアップツール用のアセットロックリカバリー RPC を追加しました。 ([#543](https://github.com/scalar-labs/scalardl/pull/543))
-- ScalarDB を 3.19.0 にアップグレードしました。 ([#638](https://github.com/scalar-labs/scalardl/pull/638))
-
-#### バグの修正
-
-- コントラクトが JDBC データベース (例: PostgreSQL) にアクセスできない問題を修正しました。 ([#558](https://github.com/scalar-labs/scalardl/pull/558))
-- Ledger が、サポートされていない ScalarDB トランザクションマネージャーをサイレント受け入れする代わりに、スタートアップ時に拒否するように修正しました。 ([#585](https://github.com/scalar-labs/scalardl/pull/585))
-- 関数実行を制限し、デフォルト以外の名前空間に登録された関数が、そのコンテキスト名前空間と同じ名前の ScalarDB 名前空間、またはコンテキスト名前空間に続くアンダースコアで始まる名前を持つ名前空間にのみアクセスできるようにしました。 ([#570](https://github.com/scalar-labs/scalardl/pull/570))
-- ScalarDL が ScalarDB マルチストレージ設定で実行される場合、必須のサンドボックス許可を設定されたストレージタイプに関わらず付与することで、コントラクト実行が `AccessControlException` で失敗する問題を修正しました。 ([#588](https://github.com/scalar-labs/scalardl/pull/588))
-- grpc-health-probe のいくつかの脆弱性を修正しました。 ([#589](https://github.com/scalar-labs/scalardl/pull/589))
-- SecurityManager が有効な状態で、データベース接続を再確立する必要がある場合 (例: データベース再起動またはアイドル タイムアウト後) にコントラクト実行が失敗する問題を修正しました。 ([#621](https://github.com/scalar-labs/scalardl/pull/621))
-- トップレベル `create-namespace` コマンドを削除しました。代わりに他の名前空間コマンド (`scalardl drop-namespace`, `scalardl list-namespaces`) と一貫性のある `scalardl create-namespace` を使用してください。 ([#622](https://github.com/scalar-labs/scalardl/pull/622))
-- Ledger (または Auditor/Gateway) サーバーのポーズが成功を報告しながらサーバーがポーズされたままになるレース条件を修正しました。 ([#637](https://github.com/scalar-labs/scalardl/pull/637))
-
-### Enterprise edition
-
-#### バグの修正
-
-- 同時リカバリーによるリードロック数の破損を修正し、複数のリードロックノンスのリカバリー時の不要な CAS 失敗を排除しました。
-- Auditor の Ledger コール失敗がアセットロックリカバリー中にクライアントに一般的なランタイムエラーとして報告されたり、未知のトランザクション状態として扱われて原因が失われたりする問題を修正しました。
-- Auditor が JDBC データベース (Oracle) でコントラクト実行が `DL-COMMON-305001` エラーで失敗する問題を修正しました。このエラーは `NULL` として保存されたアセットロックエントリを読み取ることが原因でした。
-- Gateway ログ行が間違ったロガーカテゴリーの下に記録される問題を修正しました。
-- SecurityManager が有効な状態で、データベース接続を再確立する必要がある場合 (例: データベース再起動またはアイドルタイムアウト後) に Auditor でのコントラクト実行が失敗する問題を修正しました。
-- 同時リカバリーによってロックが既にリリースされている場合に、リードロックリリースの再試行が誤解を招く `INCONSISTENT_STATES` エラーで失敗する可能性がある問題を修正しました。

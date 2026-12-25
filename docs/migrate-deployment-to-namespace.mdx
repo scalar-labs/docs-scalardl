@@ -1,0 +1,88 @@
+---
+tags:
+  - Enterprise
+displayed_sidebar: docsEnglish
+---
+
+# Migrate an Existing Deployment to a Namespace of Another Deployment
+
+This document provides an overview of how to migrate a ScalarDL deployment (a pair of Ledger and Auditor) that has been operated on its own to a namespace of another ScalarDL deployment. The assets, credentials, Contracts, and Functions that the source deployment has accumulated in the `default` namespace are migrated to a tenant namespace created in the destination deployment. After a migration, applications can continue to operate in that namespace by using the same credentials and Contracts as before the migration.
+
+:::info
+
+This migration is supported only for specific configurations of ScalarDL deployments. If you are considering a migration, [contact support](https://www.scalar-labs.com/support).
+
+:::
+
+## How a migration works
+
+ScalarDL creates separate tables in the underlying database for each namespace to store assets, credentials, Contracts, and Functions. In a migration, you copy the tables of the `default` namespace of the source deployment to the tables of a tenant namespace (for example, `tenant_a`) created in the destination deployment by using the features of the underlying database.
+
+Because tamper detection in ScalarDL does not depend on the name of a namespace, you do not need to convert the data. However, you must copy the data while the source has no unfinished transactions and no unreleased locks. For this reason, you must perform a migration while the applications are stopped.
+
+You must perform a migration for each source deployment as follows:
+
+1. Prepare the destination deployment.
+2. Create a tenant namespace in the destination deployment by running the [`create-namespace`](scalardl-command-reference.mdx#create-namespace) command with the `--for-import` option.
+3. Stop the applications of the source, and use the cleanup tool to leave no unfinished transactions and no unreleased locks in the source.
+4. Copy the tables of the source to the tables of the namespace in the destination, and confirm that the numbers of records match.
+5. Change the applications to connect to the destination deployment, and specify the tenant namespace for `scalar.dl.client.context.namespace` in the client configuration.
+
+For the detailed procedure, see the [guide for how to migrate an existing deployment to a namespace by using ScalarDL Cleanup Tool](https://github.com/scalar-labs/scalardl-tools/blob/master/scalardl-cleanup/docs/migrate-to-namespaces.md).
+
+### Data to be migrated
+
+The following table shows the data that is migrated and the data that is not migrated.
+
+| Data                                                                                                                     | Migrated | Description                                                                                                             |
+|:-------------------------------------------------------------------------------------------------------------------------|:---------|:------------------------------------------------------------------------------------------------------------------------|
+| Assets, credentials, Contracts, and Functions                                                                            | Yes      | You copy the tables that ScalarDL created by using the features of the underlying database.                             |
+| ScalarDB tables that Functions or applications read and write                                                            | Yes      | Because ScalarDL did not create these tables, you copy them by using ScalarDB Data Loader.                              |
+| [Residual transaction state](purge-residual-transaction-state.mdx) (Coordinator state records and request proofs)        | No       | The destination does not refer to this state as long as the source has no unfinished transactions and no unreleased locks. |
+
+## Prerequisites and limitations
+
+Before you start a migration, make sure that the following are satisfied:
+
+- In both the source and the destination, applications are executed through Ledger and Auditor. Migrating a Ledger-only deployment is not supported.
+- Both the source and the destination use Azure Cosmos DB for NoSQL as the underlying database for the tables that ScalarDL creates. The ScalarDB tables that Functions or applications read and write are migrated to a database of the same kind as the one in the source.
+- Both the source deployment and the destination deployment run ScalarDL 3.15.0 or later. In addition, use version 3.15.0 or later of the cleanup tool.
+- The source meets the limitations of the cleanup tool. For details, see the [README of ScalarDL Cleanup Tool](https://github.com/scalar-labs/scalardl-tools/blob/master/scalardl-cleanup/README.md#limitations).
+- You can schedule a maintenance window during which the applications of the source are stopped. Running the cleanup tool and copying the data during the window take time depending on the amount of data.
+- If you use HMAC authentication, `authentication.hmac.cipher_key` of the source Ledger and the source Auditor is the same as that of the destination Ledger and the destination Auditor, respectively. Because secrets are stored encrypted with this key, the destination cannot decrypt them if the keys differ.
+- The destination deployment does not execute Contracts in the `default` namespace. Once you create a namespace with the `--for-import` option, the destination deployment rejects Contract execution in the `default` namespace. For details, see [Notes after a migration](#notes-after-a-migration).
+- The Contracts to be migrated do not specify the `default` namespace in the interfaces that take a namespace. Because migrated Contracts are executed in the tenant namespace, they cannot access assets in other namespaces. You need to modify such Contracts and register them again.
+- The Functions to be migrated access only the ScalarDB namespaces that they can access in the destination. For details, see [Notes on Functions](#notes-on-functions).
+
+In addition, if you use an existing deployment as the destination, you need to update its schema by running [ScalarDL Schema Loader](schema-loader.mdx) with the `--alter` option for both Ledger and Auditor before you use the `--for-import` option. This is not necessary for a schema created with ScalarDL Schema Loader 3.15.0 or later.
+
+### Notes on Functions
+
+A Function registered in a tenant namespace can access only the ScalarDB namespace that has the same name as the tenant namespace (for example, `tenant_a`) or a ScalarDB namespace whose name starts with that name followed by an underscore (for example, `tenant_a_app`). Therefore, in the destination, place the ScalarDB tables that Functions read and write in namespaces whose names follow this rule.
+
+If a Function of the source specifies a ScalarDB namespace that it cannot access in the destination (for example, `app`), or relies on the default namespace of ScalarDB (`scalar.db.default_namespace_name`) without specifying a namespace, the Function does not work in the destination as is. Check in advance whether the Functions to be migrated fall under these cases.
+
+If they do, modifying the Functions so that they work in the destination and registering them again in the source before you copy the tables is recommended. Because the modified Functions are migrated as they are, no work is necessary in the destination. For example, you can modify a Function in either of the following ways:
+
+- **Make the Function work in both the source and the destination:** For example, make the Function receive the name of the ScalarDB namespace to access through the Function argument. You can register such a Function before you stop the applications.
+- **Specify the ScalarDB namespace of the destination:** Because such a Function does not work in the source, register it after you stop the applications and before you copy the tables.
+
+You can also register the Functions again in the tenant namespace of the destination after you copy the tables, but this is not recommended. Because Functions are registered in a namespace other than the `default` namespace through the non-privileged port, you need to set `scalar.dl.ledger.function.non_privileged_port_registration.enabled` and `scalar.dl.ledger.function.non_privileged_port_registration.overwrite.enabled` to `true` in the destination Ledger. For details, see [Access Namespaces in a Restricted Manner](access-namespaces-in-a-restricted-manner.mdx).
+
+## Notes after a migration
+
+Note the following for the deployment after a migration:
+
+- While at least one namespace created with the `--for-import` option exists, Contract execution in the `default` namespace is rejected. Because Contracts registered in the `default` namespace can access assets in any namespace, this prevents assets that are indistinguishable from the migrated data from being written to the tenant namespace.
+- In addition to the above, setting [`default_namespace_contract_execution.enabled`](configurations.mdx#default_namespace_contract_executionenabled) to `false` in the configurations of the destination Ledger and the destination Auditor is recommended.
+- Because the credentials and the Contracts are migrated with the data, you can keep using the keys and certificates of the clients, and you do not need to register the Contracts again.
+
+## See also
+
+For details on the features related to a migration, see the following:
+
+- [Manage Namespaces](manage-namespaces.mdx)
+- [Access Namespaces in a Restricted Manner](access-namespaces-in-a-restricted-manner.mdx)
+- [Purge the Residual Transaction State](purge-residual-transaction-state.mdx)
+- [ScalarDL Configurations](configurations.mdx)
+- [ScalarDL Client Command Reference](scalardl-command-reference.mdx)

@@ -253,6 +253,20 @@ Transaction state purge is disabled.
 Set 'scalar.dl.ledger.transaction_state_purge.enabled' to true in the Ledger configuration (for example, ledger.properties) and restart Ledger to allow purge.
 ```
 
+### `DL-LEDGER-407008`
+
+**メッセージ**
+
+```markdown
+Executing a contract in the default namespace is not supported in this configuration.
+```
+
+**対処法**
+
+```markdown
+Execute the contract in a non-default namespace. Contract execution in the default namespace is not supported when 'scalar.dl.ledger.default_namespace_contract_execution.enabled' is false in the Ledger configuration or when a namespace created for import exists.
+```
+
 ### `DL-LEDGER-409001`
 
 **メッセージ**

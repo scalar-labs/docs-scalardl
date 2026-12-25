@@ -1,0 +1,27 @@
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import AuthenticationMethodHmacForLedger from './_authentication-method-hmac-for-ledger.mdx';
+import AuthenticationMethodHmacForClient from './_authentication-method-hmac-for-client.mdx';
+import AuthenticationMethodDigitalSignatureForClient from './_authentication-method-digital-signature-for-client.mdx';
+
+ScalarDL has two types of authentication methods. You need to decide which authentication method you will use. For details of the authentication method, see the [ScalarDL Authentication Guide](./authentication).
+
+Based on which authentication method you use, you need to prepare the credentials as follows:
+
+<Tabs groupId="auth-method" queryString>
+  <TabItem value="hmac" label="HMAC" default>
+    If you use HMAC as the authentication method, you will need to prepare a cipher key for ScalarDL Ledger and a secret key for the client.
+
+    <AuthenticationMethodHmacForLedger />
+    <AuthenticationMethodHmacForClient />
+
+    Please prepare the above cipher key and secret key. You will use them in a later step.
+  </TabItem>
+  <TabItem value="digital-signature" label="Digital signature">
+    If you use a digital signature as the authentication method, you will need to prepare a paired private key and certificate for the client. For details, for example, about supported formats and requirements, see [How to Get a Certificate](./ca/caclient-getting-started).
+
+    <AuthenticationMethodDigitalSignatureForClient />
+
+    Please prepare the paired private key and certificate mentioned above. You will use them in a later step.
+  </TabItem>
+</Tabs>
